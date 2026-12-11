@@ -1,0 +1,29 @@
+@startuml sequence-automatic-simulation
+title Start, pause and automatically advance the simulation
+
+actor User
+participant "User Interface" as UI
+participant "Grid State" as State
+participant "Simulation Engine" as Engine
+
+User -> UI: Click Start
+UI -> UI: Mark automatic simulation active
+UI -> UI: Schedule callback with Tkinter after()
+
+loop While automatic simulation is active
+    UI -> UI: Scheduled callback fires
+    UI -> State: Advance generation
+    State -> State: Capture current grid snapshot
+    State -> Engine: Calculate next generation(snapshot)
+    Engine --> State: Next grid
+    State -> State: Replace grid\nIncrement generation count
+    State --> UI: Updated grid, generation count
+    UI -> UI: Render state
+    UI -> UI: Schedule next callback with after()
+end
+
+User -> UI: Click Pause
+UI -> UI: Mark automatic simulation inactive
+UI -> UI: Cancel scheduled callback
+
+@enduml

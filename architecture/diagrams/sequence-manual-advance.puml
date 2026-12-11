@@ -1,0 +1,19 @@
+@startuml sequence-manual-advance
+title Advance one generation
+
+actor User
+participant "User Interface" as UI
+participant "Grid State" as State
+participant "Simulation Engine" as Engine
+
+User -> UI: Click Advance
+UI -> State: Advance generation
+State -> State: Capture current grid snapshot
+State -> Engine: Calculate next generation(snapshot)
+Engine -> Engine: Count bounded neighbors\nApply Conway's rules
+Engine --> State: Next grid
+State -> State: Replace grid\nIncrement generation count
+State --> UI: Updated grid, generation count
+UI -> UI: Render updated state
+
+@enduml

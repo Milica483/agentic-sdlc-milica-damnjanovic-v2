@@ -1,0 +1,15 @@
+@startuml deployment-local
+!include <C4/C4_Deployment>
+
+Person(user, "User", "Runs and operates the desktop application")
+
+Deployment_Node(localMachine, "User's Computer", "Desktop operating system") {
+    Deployment_Node(pythonRuntime, "Python Runtime", "Python 3.12") {
+        Container(gameOfLifeApp, "Game of Life Desktop Application", "Tkinter modular monolith", "Runs the UI, simulation engine, grid state, and Tkinter event loop")
+    }
+}
+
+Rel(user, gameOfLifeApp, "Runs and interacts with")
+
+SHOW_LEGEND()
+@enduml

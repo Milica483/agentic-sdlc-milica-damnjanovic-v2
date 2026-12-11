@@ -1,0 +1,13 @@
+@startuml c4-container
+!include <C4/C4_Container>
+
+Person(user, "User", "Configures, controls and observes the simulation")
+
+System_Boundary(gameOfLife, "Game of Life") {
+    Container(desktopApp, "Game of Life Desktop Application", "Python 3.12, Tkinter", "Provides the graphical interface and coordinates simulation and grid state operations")
+}
+
+Rel(user, desktopApp, "Configures, controls and observes")
+
+SHOW_LEGEND()
+@enduml
