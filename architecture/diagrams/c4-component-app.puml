@@ -1,0 +1,18 @@
+@startuml c4-component-app
+!include <C4/C4_Component>
+
+Person(user, "User", "Configures, controls and observes the simulation")
+
+Container_Boundary(desktopApp, "Game of Life Desktop Application") {
+    Component(userInterface, "User Interface", "Tkinter", "Renders the fixed-size grid and generation count; handles configuration and controls")
+    Component(gridState, "Grid State", "Python module, in-memory", "Owns cell states and generation count; applies configuration, advancement, and reset transitions")
+    Component(simulationEngine, "Simulation Engine", "Python module", "Calculates the next generation using Conway's rules and finite-grid boundaries")
+}
+
+Rel(user, userInterface, "Configures, controls and observes")
+Rel(userInterface, gridState, "Configures cells, advances generation, resets and reads state")
+Rel(gridState, simulationEngine, "Provides current grid; receives next generation")
+Rel(userInterface, userInterface, "Starts, pauses and schedules with Tkinter after()")
+
+SHOW_LEGEND()
+@enduml

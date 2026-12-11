@@ -1,0 +1,10 @@
+@startuml c4-context
+!include <C4/C4_Context>
+
+Person(user, "User", "Controls the simulation")
+
+System(game, "Game of Life", "Simulates and visualizes cell evolution")
+
+Rel(user, game, "Configures the initial state, controls and observes the simulation")
+
+@enduml

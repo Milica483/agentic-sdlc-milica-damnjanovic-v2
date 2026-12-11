@@ -1,0 +1,20 @@
+@startuml sequence-configure-reset
+title Configure cells and reset the simulation
+
+actor User
+participant "User Interface" as UI
+participant "Grid State" as State
+
+User -> UI: Toggle cell state
+UI -> State: Configure cell(row, column, alive)
+State --> UI: Updated grid state
+UI -> UI: Render grid and generation count
+
+User -> UI: Click Reset
+UI -> UI: Cancel scheduled callback if active
+UI -> State: Reset
+State -> State: Clear all cells\nSet generation count to 0
+State --> UI: Empty grid, generation 0
+UI -> UI: Render reset state
+
+@enduml
