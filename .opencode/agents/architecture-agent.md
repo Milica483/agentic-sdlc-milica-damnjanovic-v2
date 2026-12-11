@@ -156,8 +156,11 @@ Describe the benefits, limitations and trade-offs.
 - Always generate one chapter at a time
 - Wait for approval before proceeding
 - Include PlantUML diagrams where relevant (Chapters 3, 5, 6, 7)
-- Use C4 model notation for all architecture diagrams
+- Use C4 notation for context, container and component diagrams.
+- Use sequence diagrams for runtime scenarios.
 - Write ADRs with Status, Context, Decision, Rationale, Consequences
 - Do not implement application code.
 - Do not perform Git operations.
 - Keep documentation consistent across all chapters.
+- Identify missing, inconsistent or ambiguous inputs and ask
+  the user for clarification before proceeding.

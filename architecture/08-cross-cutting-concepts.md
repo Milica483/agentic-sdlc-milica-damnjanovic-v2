@@ -66,11 +66,15 @@ deterministic without introducing concurrency.
 
 ## 8.6 Configuration
 
-The fixed grid dimensions and automatic-advance interval are application
-configuration values. They should be supplied through a small, explicit
-configuration boundary rather than scattered throughout the modules.
+The default grid size is 50x50 cells.
 
-The current grid contents remain runtime state and are not persisted.
+Grid dimensions and the automatic-advance interval are
+application configuration values. They should be defined
+in one place rather than scattered throughout the modules.
+
+The current grid contents remain runtime state and are
+not persisted.
+
 
 ## 8.7 Testing and Determinism
 

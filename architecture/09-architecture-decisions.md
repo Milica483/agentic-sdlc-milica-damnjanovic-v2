@@ -108,9 +108,11 @@ not require an infinite or toroidal grid.
 
 **Decision:**
 
-Represent the simulation as a fixed-size finite grid. Cell states are
+Represent the simulation as a fixed-size finite grid with default
+dimensions of 50x50 cells. Cell states are
 configurable as alive or dead. Coordinates outside the grid are treated as
 dead; the grid does not wrap around.
+
 
 **Rationale:**
 

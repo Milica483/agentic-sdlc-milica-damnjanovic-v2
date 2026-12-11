@@ -12,7 +12,6 @@ Container_Boundary(desktopApp, "Game of Life Desktop Application") {
 Rel(user, userInterface, "Configures, controls and observes")
 Rel(userInterface, gridState, "Configures cells, advances generation, resets and reads state")
 Rel(gridState, simulationEngine, "Provides current grid; receives next generation")
-Rel(userInterface, userInterface, "Starts, pauses and schedules with Tkinter after()")
 
 SHOW_LEGEND()
 @enduml
