@@ -15,7 +15,8 @@ These decisions are accepted and are not revisited by this architecture.
 
 ## 2.2 Functional Constraints
 
-- The simulation operates on a fixed-size finite grid.
+- The simulation operates on a fixed-size finite grid
+  with default dimensions of 50x50 cells.
 - Each cell has a configurable state: alive or dead.
 - Cells outside the grid are treated as dead; the grid does not wrap around
   at its boundaries.

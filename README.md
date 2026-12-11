@@ -5,8 +5,28 @@ This course explores how to build an agentic software development lifecycle, fro
 ## Course Progress
 
 - [x] Module 1: Git — workflow agent
-- [ ] Module 2: Software Architecture — arc42 design agent
+- [x] Module 2: Software Architecture — arc42 design agent
 - [ ] Module 3: Software Requirements — user story derivation agent
 - [ ] Module 4: CI/CD — deployment pipeline agent
 - [ ] Module 5: TDD/BDD — multi-agent test system
 - [ ] Module 6: Final Project — individual kata using all agents
+
+## PlantUML Setup
+
+Diagram generation requires:
+
+- Java
+- Graphviz
+- PlantUML JAR at `$HOME/.local/share/plantuml/plantuml.jar`
+
+Run `./setup.sh` from the Agentic SDLC course repository
+to install the required tools.
+
+To generate and validate all architecture diagrams manually:
+
+```bash
+java -jar "$HOME/.local/share/plantuml/plantuml.jar" -tsvg architecture/diagrams/*.puml
+```
+
+The pre-commit hook automatically generates and validates SVG
+files when committing PlantUML diagrams.
