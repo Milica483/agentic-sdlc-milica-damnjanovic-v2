@@ -1,0 +1,187 @@
+# Simulation
+
+## SIMULATION-STORY-001: Advance One Generation
+
+**Priority:** Core (Pareto)
+
+**Architecture References:**
+- [Chapter 4.2 — Core Simulation Strategy](../../architecture/04-solution-strategy.md#42-core-simulation-strategy)
+- [Chapter 6.3 — Manual Generation Advancement](../../architecture/06-runtime-view.md#63-manual-generation-advancement)
+- [Chapter 10.2 — Quality Scenarios](../../architecture/10-quality-requirements.md#102-quality-scenarios)
+
+**AS A** user
+**I WANT** to advance the simulation by one generation
+**SO THAT** I can observe how the cells evolve.
+
+### SCENARIO 1: Advance an oscillating pattern
+
+**Scenario ID**: SIMULATION-STORY-001-S1
+
+**GIVEN**
+- The grid contains three horizontally adjacent live cells
+  away from the boundaries.
+- All other cells are dead.
+- The generation count is zero.
+- Automatic simulation is paused.
+
+**WHEN**
+- The user requests the next generation.
+
+**THEN**
+- The three vertically adjacent cells centered at the
+  original middle cell are alive.
+- All other cells are dead.
+- The generation count is one.
+
+### SIMULATION-FE-001.1: Manual Generation Control
+
+**Parent:** SIMULATION-STORY-001
+
+**Architecture References:**
+- [Chapter 4.3 — User Interaction Strategy](../../architecture/04-solution-strategy.md#43-user-interaction-strategy)
+- [Chapter 5.3 — Components](../../architecture/05-building-block-view.md#53-level-3-components)
+- [Chapter 6.3 — Manual Generation Advancement](../../architecture/06-runtime-view.md#63-manual-generation-advancement)
+
+**AS A** user
+**I WANT** a Next Generation button
+**SO THAT** I can advance the simulation manually.
+
+### SCENARIO 1: Advance button interaction
+
+**Scenario ID**: SIMULATION-FE-001.1-S1
+
+**GIVEN**
+- The application is running.
+- Automatic simulation is paused.
+
+**WHEN**
+- The user clicks Next Generation.
+
+**THEN**
+- The UI requests exactly one advancement from Grid State.
+- The UI displays the updated grid and generation count.
+- Automatic simulation remains paused.
+
+### SIMULATION-BE-001.1: Calculate Next Generation
+
+**Parent:** SIMULATION-STORY-001
+
+**Architecture References:**
+- [Chapter 4.2 — Core Simulation Strategy](../../architecture/04-solution-strategy.md#42-core-simulation-strategy)
+- [Chapter 9 — ADR-004](../../architecture/09-architecture-decisions.md#adr-004-use-a-fixed-size-non-wrapping-grid)
+
+**AS A** developer
+**I WANT** a deterministic generation calculation
+**SO THAT** Conway's rules can be tested independently.
+
+### SCENARIO 1: Apply Conway's rules
+
+**Scenario ID**: SIMULATION-BE-001.1-S1
+
+**GIVEN**
+- A grid containing a horizontal blinker pattern.
+
+**WHEN**
+- The Simulation Engine calculates the next generation.
+
+**THEN**
+- The returned grid contains the vertical blinker pattern.
+- All other cells are dead.
+- The input grid remains unchanged.
+
+### SCENARIO 2: Boundary behavior
+
+**Scenario ID**: SIMULATION-BE-001.1-S2
+
+**GIVEN**
+- An otherwise empty 50x50 grid with live cells at
+  coordinates (0,0), (0,49) and (49,0).
+
+**WHEN**
+- The Simulation Engine calculates the next generation.
+
+**THEN**
+- All cells in the returned grid are dead.
+- No wrapping occurs across grid boundaries.
+
+### SIMULATION-BE-001.2: Update Grid State
+
+**Parent:** SIMULATION-STORY-001
+
+**Architecture References:**
+- [Chapter 5.3 — Components](../../architecture/05-building-block-view.md#53-level-3-components)
+- [Chapter 6.1 — Runtime Interaction Model](../../architecture/06-runtime-view.md#61-runtime-interaction-model)
+
+**AS A** developer
+**I WANT** Grid State to manage generation transitions
+**SO THAT** the grid and generation count remain consistent.
+
+### SCENARIO 1: Successful advancement
+
+**Scenario ID**: SIMULATION-BE-001.2-S1
+
+**GIVEN**
+- Grid State contains a valid grid.
+- The generation count is zero.
+
+**WHEN**
+- Generation advancement is requested.
+
+**THEN**
+- Grid State replaces the current grid with the result
+  returned by the Simulation Engine.
+- The generation count increases to one.
+
+### SIMULATION-INFRA-001.1: Execution Environment
+
+**Parent:** SIMULATION-STORY-001
+
+**Architecture References:**
+- [Chapter 7.2 — Deployment Nodes](../../architecture/07-deployment-view.md#72-deployment-nodes)
+- [Chapter 9 — ADR-001](../../architecture/09-architecture-decisions.md#adr-001-technology-stack-and-architecture)
+
+**AS A** developer
+**I WANT** a configured Python execution environment
+**SO THAT** I can run and test the simulation locally.
+
+### SCENARIO 1: Runtime availability
+
+**Scenario ID**: SIMULATION-INFRA-001.1-S1
+
+**GIVEN**
+- The required development environment is installed.
+
+**WHEN**
+- The runtime dependencies are checked.
+
+**THEN**
+- Python 3.12 is available.
+- Tkinter can be imported.
+- pytest is available.
+
+### SIMULATION-INFRA-001.2: In-memory Grid Storage
+
+**Parent:** SIMULATION-STORY-001
+
+**Architecture References:**
+- [Chapter 7.4 — Data and Lifecycle](../../architecture/07-deployment-view.md#74-data-and-lifecycle)
+- [Chapter 8.6 — Configuration](../../architecture/08-cross-cutting-concepts.md#86-configuration)
+
+**AS A** developer
+**I WANT** grid state to be initialized in memory
+**SO THAT** the simulation requires no external storage.
+
+### SCENARIO 1: Grid initialization
+
+**Scenario ID**: SIMULATION-INFRA-001.2-S1
+
+**GIVEN**
+- The default grid dimensions are 50x50.
+
+**WHEN**
+- A new grid is initialized.
+
+**THEN**
+- The grid contains 2500 dead cells.
+- The generation count is zero.
+- No external storage is required.
