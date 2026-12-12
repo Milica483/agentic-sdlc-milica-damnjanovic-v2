@@ -11,7 +11,7 @@
 - [Chapter 8.1 — User Interaction and Authorization](../../architecture/08-cross-cutting-concepts.md#81-user-interaction-and-authorization)
 
 **AS A** user
-**I WANT** to toggle cells between alive and dead before running the simulation
+**I WANT** to toggle cells between alive and dead while configuring the grid
 **SO THAT** I can create the initial pattern I want to explore.
 
 ### Acceptance Scenarios
@@ -47,28 +47,6 @@
 * Grid State records the cell as dead.
 * No other cell is changed.
 * The selected cell is visibly rendered as dead.
-
-### SCENARIO 3: Reject configuration while simulation is active
-
-**Scenario ID**: GRID-STORY-001-S3
-
-**GIVEN**
-* Automatic simulation is active.
-* The user selects a cell.
-
-**WHEN**
-* The user attempts to change the cell state.
-
-**THEN**
-* The cell state is not changed.
-* The current grid and generation count remain unchanged by the configuration attempt.
-* The UI indicates that cells can be configured only while automatic simulation is paused.
-
-> **Architecture alignment flag:** The approved architecture assigns cell
-> configuration to the UI and Grid State but does not explicitly state that
-> configuration is prohibited while automatic simulation is active. This
-> behavior must be aligned with the architecture before implementation; the
-> architecture itself is not modified by this story.
 
 ### GRID-FE-001.1: Cell Configuration Interaction
 
@@ -163,6 +141,8 @@ already covered by the preserved shared infrastructure stories
 [`SIMULATION-INFRA-001.1`](simulation.md#simulation-infra-0011-execution-environment)
 and
 [`SIMULATION-INFRA-001.2`](simulation.md#simulation-infra-0012-in-memory-grid-storage).
+Local diagnostic logging is covered by the shared infrastructure story
+[`SIMULATION-INFRA-001.3`](simulation.md#simulation-infra-0013-local-logging-and-diagnostics).
 This story reuses those requirements and does not introduce duplicate runtime
 or storage infrastructure.
 

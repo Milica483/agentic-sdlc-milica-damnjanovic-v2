@@ -16,6 +16,35 @@ and IDs are preserved.
 | GRID | In-memory fixed-size grid ownership, cell configuration, reset, and generation count |
 | SIMULATION | Tkinter-independent Conway's Game of Life generation calculation |
 
+## DDD Analysis
+
+**Architecture References:**
+- [Chapter 5.3 — Components](../../architecture/05-building-block-view.md#53-level-3-components)
+- [Chapter 5.4 — Component Interfaces and Dependencies](../../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
+- [Chapter 8.2 — State Ownership and Consistency](../../architecture/08-cross-cutting-concepts.md#82-state-ownership-and-consistency)
+
+The domain model remains intentionally small and follows the architecture's
+three-component design:
+
+- **Entity:** Grid State is the only stateful domain entity. Its identity is
+  the running Grid State instance, and it owns the mutable grid and generation
+  count.
+- **Value objects:** Cell coordinates, cell state (alive or dead), generation
+  count, and grid snapshots are value concepts. They are compared by value and
+  do not require separate domain classes unless implementation needs justify
+  them.
+- **Aggregate:** Grid State is the aggregate root for the current grid and
+  generation count. Configuration, advancement, and reset are handled through
+  its operations so the state transition remains consistent.
+- **Domain service/component:** The Simulation Engine calculates a new grid
+  from an explicit snapshot. It does not mutate the Grid State aggregate and
+  remains independent of Tkinter.
+
+The User Interface is an application/orchestration component rather than a
+second domain aggregate. No repository, external service, or additional
+domain abstraction is introduced because the architecture defines one local
+process with in-memory state.
+
 ## Prioritized Story Inventory
 
 | Order | Story | Title | Priority | Dependencies |
@@ -27,12 +56,20 @@ and IDs are preserved.
 | 5 | UI-STORY-002 | Start automatic simulation | Supporting | SIMULATION-STORY-001, UI-STORY-001 |
 | 6 | UI-STORY-003 | Pause automatic simulation | Supporting | UI-STORY-002 |
 
+### Shared Infrastructure Inventory
+
+| Story | Title | Reused by |
+|---|---|---|
+| SIMULATION-INFRA-001.1 | Execution environment | Simulation, Grid, UI |
+| SIMULATION-INFRA-001.2 | In-memory grid storage | Simulation, Grid |
+| SIMULATION-INFRA-001.3 | Local logging and diagnostics | Simulation, Grid, UI |
+
 ## Story Statements and Architecture Traceability
 
 ### GRID-STORY-001: Configure the initial grid
 
 **AS A** user
-**I WANT** to toggle cells between alive and dead before running the simulation
+**I WANT** to toggle cells between alive and dead while configuring the grid
 **SO THAT** I can create the initial pattern I want to explore.
 
 **Architecture References:**
@@ -154,6 +191,12 @@ implementation-oriented sub-stories. All six bundles are documentation
 complete; implementation progress is tracked separately and is currently
 `0/6`.
 
+The shared simulation infrastructure also includes
+[`SIMULATION-INFRA-001.3`](simulation.md#simulation-infra-0013-local-logging-and-diagnostics)
+for local, process-only logging and diagnostics. UI and Grid infrastructure
+reuse this shared requirement; it introduces no persistent storage, remote
+logging, or network service.
+
 ## Final Documentation Progress
 
 | Progress measure | Complete | Total |
@@ -162,11 +205,9 @@ complete; implementation progress is tracked separately and is currently
 | Supporting story bundles approved | 4 | 4 |
 | Overall story bundles approved | 6 | 6 |
 | Story bundles implementation-complete | 0 | 6 |
+| Documented acceptance scenarios | 39 | 39 |
 
-### Architecture Alignment Issues
-
-- **Paused-only cell configuration:** `GRID-STORY-001-S3` requires cell
-  configuration to be rejected while automatic simulation is active. The
-  approved architecture assigns configuration to the UI and Grid State but
-  does not explicitly define this restriction. This remains an alignment item
-  to resolve before implementation; the architecture has not been modified.
+The scenario count was `36` before `SIMULATION-INFRA-001.3`; the new
+infrastructure story adds four independently testable scenarios.
+The count is now `39` after removing the third grid configuration scenario
+and its associated requirement.
