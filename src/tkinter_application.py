@@ -40,8 +40,8 @@ class GameOfLifeApplication:
         self.grid_state = grid_state or GridState()
         self.view = TkinterGridView(
             root,
-            len(self.grid_state.cells),
-            len(self.grid_state.cells[0]),
+            self.grid_state.rows,
+            self.grid_state.cols,
             self._handle_cell_selection,
             tk_module=tk_module,
         )

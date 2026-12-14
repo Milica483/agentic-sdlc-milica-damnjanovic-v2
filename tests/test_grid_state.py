@@ -37,3 +37,16 @@ def test_grid_be_001_1_s2_reject_invalid_cell_update():
             [grid.is_alive(row, col) for col in range(3)] for row in range(3)
         ] == original_cells
         assert grid.generation == original_generation
+
+
+def test_grid_state_exposes_fixed_dimensions():
+    # GIVEN
+    grid = GridState(rows=3, cols=4)
+
+    # WHEN
+    rows = grid.rows
+    cols = grid.cols
+
+    # THEN
+    assert rows == 3
+    assert cols == 4
