@@ -146,7 +146,9 @@
 
 **Architecture References:**
 - [Chapter 7.2 — Deployment Nodes](../../architecture/07-deployment-view.md#72-deployment-nodes)
+- [Chapter 7.1 — Deployment Overview](../../architecture/07-deployment-view.md#71-deployment-overview)
 - [Chapter 9 — ADR-001](../../architecture/09-architecture-decisions.md#adr-001-technology-stack-and-architecture)
+- [Chapter 10.3 — Verification Approach](../../architecture/10-quality-requirements.md#103-verification-approach)
 
 **AS A** developer
 **I WANT** a configured Python execution environment
@@ -168,6 +170,73 @@
 * Python 3.12 is available.
 * Tkinter can be imported.
 * pytest is available.
+
+### SCENARIO 2: Build the local Docker test image
+
+**Scenario ID**: SIMULATION-INFRA-001.1-S2
+
+**GIVEN**
+* The repository contains the Dockerfile and all files required by the local
+  test environment.
+* Docker is available.
+
+**WHEN**
+* The developer runs `docker build -t kata-tests .`.
+
+**THEN**
+* The Docker image builds successfully.
+* The image uses the Python 3.12 runtime required by the architecture.
+* The build does not require a server, database, network service, or additional
+  application runtime.
+
+### SCENARIO 3: Install container dependencies
+
+**Scenario ID**: SIMULATION-INFRA-001.1-S3
+
+**GIVEN**
+* The Docker image build is processing `requirements.txt`.
+
+**WHEN**
+* The image installs its runtime and test dependencies.
+
+**THEN**
+* The dependencies declared in `requirements.txt` are installed successfully.
+* pytest is available inside the image.
+* Tkinter is importable inside the image.
+* Dependency installation is reproducible from the repository configuration.
+
+### SCENARIO 4: Execute tests inside Docker
+
+**Scenario ID**: SIMULATION-INFRA-001.1-S4
+
+**GIVEN**
+* The `kata-tests` image has been built successfully.
+
+**WHEN**
+* The developer runs `docker run --rm kata-tests`.
+
+**THEN**
+* pytest executes inside the Docker container.
+* The tests complete successfully when the checked-in code is valid.
+* The container exits after the test run and does not require a persistent
+  service.
+
+### SCENARIO 5: Discover the project tests in Docker
+
+**Scenario ID**: SIMULATION-INFRA-001.1-S5
+
+**GIVEN**
+* The Docker image contains the repository's `src/` and `tests/` directories.
+* The container working directory is `/app`.
+
+**WHEN**
+* pytest is invoked by the container test command.
+
+**THEN**
+* pytest discovers tests under `/app/tests/`.
+* The application modules under `/app/src/` are available to the discovered
+  tests.
+* Test discovery succeeds without requiring a GUI session or external service.
 
 ### SIMULATION-INFRA-001.2: In-Memory Grid Storage
 

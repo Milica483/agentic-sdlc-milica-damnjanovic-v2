@@ -157,6 +157,20 @@ Rules:
   justified by the architecture.
 - Define testable acceptance scenarios for each INFRA sub-story.
 
+### Local Docker-Based Infrastructure
+
+- Use Docker as the local build and test environment.
+- Define infrastructure acceptance scenarios for:
+  - Successful Docker image build.
+  - Correct dependency installation.
+  - Test execution inside the Docker container.
+  - Project structure supporting pytest discovery.
+- Reference the existing CI/CD pipeline.
+- Do not introduce cloud deployment infrastructure
+  unless explicitly required by the architecture.
+- Distinguish the application runtime from the
+  containerized testing environment.
+
 ## Architecture Reference Rules
 
 - Derive requirements from the existing architecture.

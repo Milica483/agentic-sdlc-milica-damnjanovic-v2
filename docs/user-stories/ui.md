@@ -103,6 +103,9 @@
 The local Python 3.12 and Tkinter runtime requirements are already covered by
 the preserved shared infrastructure story
 [`SIMULATION-INFRA-001.1`](simulation.md#simulation-infra-0011-execution-environment).
+Its Docker image build, dependency installation, containerized test execution,
+and pytest project-structure requirements are reused from the same shared
+infrastructure story.
 Local diagnostic logging is likewise covered by the shared infrastructure story
 [`SIMULATION-INFRA-001.3`](simulation.md#simulation-infra-0013-local-logging-and-diagnostics).
 No separate UI deployment, server, database, or runtime infrastructure is

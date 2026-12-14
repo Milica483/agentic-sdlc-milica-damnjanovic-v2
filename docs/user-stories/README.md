@@ -60,9 +60,18 @@ process with in-memory state.
 
 | Story | Title | Reused by |
 |---|---|---|
-| SIMULATION-INFRA-001.1 | Execution environment | Simulation, Grid, UI |
+| SIMULATION-INFRA-001.1 | Execution environment and Docker test environment | Simulation, Grid, UI |
 | SIMULATION-INFRA-001.2 | In-memory grid storage | Simulation, Grid |
 | SIMULATION-INFRA-001.3 | Local logging and diagnostics | Simulation, Grid, UI |
+
+`SIMULATION-INFRA-001.1` is the shared infrastructure story for both the local
+Python/Tkinter runtime and the Module 4 Docker-based build/test environment.
+Its scenarios cover Docker image construction, dependency installation,
+containerized pytest execution, and the `src/`/`tests/` structure required for
+pytest discovery. The implementation is aligned with the existing
+[Module 4 CI workflow](../../.github/workflows/ci.yml), [Dockerfile](../../Dockerfile),
+and [Docker test hook](../../scripts/hooks/docker-test.sh); these references
+describe the existing configuration and do not introduce a separate runtime.
 
 ## Story Statements and Architecture Traceability
 
@@ -205,9 +214,9 @@ logging, or network service.
 | Supporting story bundles approved | 4 | 4 |
 | Overall story bundles approved | 6 | 6 |
 | Story bundles implementation-complete | 0 | 6 |
-| Documented acceptance scenarios | 39 | 39 |
+| Documented acceptance scenarios | 43 | 43 |
 
-The scenario count was `36` before `SIMULATION-INFRA-001.3`; the new
-infrastructure story adds four independently testable scenarios.
-The count is now `39` after removing the third grid configuration scenario
-and its associated requirement.
+The scenario count was `39` before the Docker-based additions to the shared
+`SIMULATION-INFRA-001.1` story. Four new independently testable infrastructure
+scenarios now cover image building, dependency installation, containerized test
+execution, and pytest discovery.
