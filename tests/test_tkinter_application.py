@@ -1,3 +1,6 @@
+import runpy
+import sys
+
 from src.grid_state import GridState
 from src.tkinter_application import GameOfLifeApplication, TkinterGridView, main
 
@@ -116,6 +119,19 @@ def test_grid_story_001_s1_start_local_tkinter_application():
 
     # THEN
     assert application.grid_state.rows == 50
+    assert LaunchTk.window.mainloop_called is True
+
+
+def test_grid_story_001_s1_module_entry_point_starts_application(monkeypatch):
+    # GIVEN
+    LaunchTk.window = None
+    monkeypatch.setitem(sys.modules, "tkinter", LaunchTk)
+
+    # WHEN
+    runpy.run_module("src.tkinter_application", run_name="__main__")
+
+    # THEN
+    assert LaunchTk.window is not None
     assert LaunchTk.window.mainloop_called is True
 
 

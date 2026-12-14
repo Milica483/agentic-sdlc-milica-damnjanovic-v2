@@ -114,3 +114,7 @@ def main(tk_module=None):
     application = GameOfLifeApplication(root, tk_module=tk_module)
     root.mainloop()
     return application
+
+
+if __name__ == "__main__":
+    main()
