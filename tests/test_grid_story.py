@@ -1,17 +1,6 @@
 from src.grid_state import GridState
 from src.user_interface import UserInterface
-
-
-class RecordingView:
-    def __init__(self):
-        self.rendered_cells = []
-        self.rendered_generations = []
-
-    def render_cell(self, row, col, alive):
-        self.rendered_cells.append((row, col, alive))
-
-    def render_generation(self, generation):
-        self.rendered_generations.append(generation)
+from tests.fakes import RecordingView
 
 
 def test_grid_story_001_s1_configure_cell_as_alive():

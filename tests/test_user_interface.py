@@ -1,4 +1,5 @@
 from src.user_interface import UserInterface
+from tests.fakes import RecordingView
 
 
 class RecordingGridState:
@@ -17,18 +18,6 @@ class RecordingGridState:
 
     def advance(self):
         self.advance_called = True
-
-
-class RecordingView:
-    def __init__(self):
-        self.rendered_cells = []
-        self.rendered_generations = []
-
-    def render_cell(self, row, col, alive):
-        self.rendered_cells.append((row, col, alive))
-
-    def render_generation(self, generation):
-        self.rendered_generations.append(generation)
 
 
 def test_grid_fe_001_1_s1_delegate_cell_selection_and_render_state():
