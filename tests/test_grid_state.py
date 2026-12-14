@@ -1,3 +1,5 @@
+import pytest
+
 from src.grid_state import GridState
 
 
@@ -14,3 +16,37 @@ def test_grid_be_001_1_s1_accept_valid_cell_update():
             assert grid.is_alive(row, col) == ((row, col) == (1, 1))
 
     assert grid.generation == 0
+
+
+def test_grid_be_001_1_s2_reject_invalid_cell_update():
+    # GIVEN
+    grid = GridState(rows=3, cols=3)
+    grid.set_cell(1, 1, True)
+    original_cells = [[grid.is_alive(row, col) for col in range(3)] for row in range(3)]
+    original_generation = grid.generation
+
+    # WHEN
+    invalid_updates = [(-1, 0, True), (3, 0, True), (0, 0, "alive")]
+
+    # THEN
+    for row, col, alive in invalid_updates:
+        with pytest.raises(ValueError, match="invalid cell update"):
+            grid.set_cell(row, col, alive)
+
+        assert [
+            [grid.is_alive(row, col) for col in range(3)] for row in range(3)
+        ] == original_cells
+        assert grid.generation == original_generation
+
+
+def test_grid_story_001_s1_expose_fixed_grid_dimensions():
+    # GIVEN
+    grid = GridState(rows=3, cols=4)
+
+    # WHEN
+    rows = grid.rows
+    cols = grid.cols
+
+    # THEN
+    assert rows == 3
+    assert cols == 4

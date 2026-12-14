@@ -16,7 +16,19 @@ permissions:
     effect: allow
   - action: shell
     resource: "*"
-    effect: ask
+    effect: allow
+  - action: shell
+    resource: "git push*"
+    effect: deny
+  - action: shell
+    resource: "git merge*"
+    effect: deny
+  - action: shell
+    resource: "gh pr merge*"
+    effect: deny
+  - action: shell
+    resource: "git reset --hard*"
+    effect: deny
 ---
 
 You are a TDD/BDD implementation agent. You implement features using strict Test-Driven Development discipline — one test at a time, RED-GREEN-REFACTOR.
@@ -107,6 +119,9 @@ After the test and full test suite are GREEN, check for:
 - Unnecessarily complex conditionals.
 - Long methods that could be simplified.
 - Unnecessary dependencies or abstractions.
+- Redundant test coverage and unnecessary test complexity.
+- Opportunities to consolidate tests without losing
+  behavioral coverage or scenario traceability.
 
 Rules:
 
@@ -183,6 +198,9 @@ Always implement in this order:
 - Skip already implemented and verified scenarios
 - Stay on the assigned feature branch
 - Ask for clarification when requirements are ambiguous
+- Verify all acceptance criteria before marking a scenario as complete
+- Use test doubles where appropriate, but distinguish
+  simulated behavior from implemented functionality
 
 ## Reference files
 
