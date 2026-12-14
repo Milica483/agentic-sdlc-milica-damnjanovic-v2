@@ -27,14 +27,15 @@ class TkinterGridView:
 
         self._on_cell_selected = on_cell_selected
         self._cell_size = cell_size
+        self._canvas_dimensions = (cols * cell_size, rows * cell_size)
         self._cell_colors = {
             (row, col): "white" for row in range(rows) for col in range(cols)
         }
         self._rectangles = {}
         self.canvas = tk_module.Canvas(
             parent,
-            width=cols * cell_size,
-            height=rows * cell_size,
+            width=self._canvas_dimensions[0],
+            height=self._canvas_dimensions[1],
             background="white",
             highlightthickness=0,
         )
@@ -59,6 +60,13 @@ class TkinterGridView:
 
     def cell_button(self, row, col):
         return _CellHandle(self, row, col)
+
+    @property
+    def canvas_dimensions(self):
+        return self._canvas_dimensions
+
+    def cell_color(self, row, col):
+        return self._cell_colors[(row, col)]
 
     def render_cell(self, row, col, alive):
         color = "black" if alive else "white"
@@ -94,3 +102,15 @@ class GameOfLifeApplication:
 
     def _handle_cell_selection(self, row, col):
         self.user_interface.handle_cell_selection(row, col)
+
+
+def main(tk_module=None):
+    if tk_module is None:
+        import tkinter as tk
+
+        tk_module = tk
+
+    root = tk_module.Tk()
+    application = GameOfLifeApplication(root, tk_module=tk_module)
+    root.mainloop()
+    return application

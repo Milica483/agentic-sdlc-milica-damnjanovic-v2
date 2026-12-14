@@ -39,7 +39,7 @@ def test_grid_be_001_1_s2_reject_invalid_cell_update():
         assert grid.generation == original_generation
 
 
-def test_grid_state_exposes_fixed_dimensions():
+def test_grid_story_001_s1_expose_fixed_grid_dimensions():
     # GIVEN
     grid = GridState(rows=3, cols=4)
 

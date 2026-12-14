@@ -1,5 +1,5 @@
 from src.grid_state import GridState
-from src.tkinter_application import GameOfLifeApplication, TkinterGridView
+from src.tkinter_application import GameOfLifeApplication, TkinterGridView, main
 
 
 class FakeRoot:
@@ -64,23 +64,62 @@ class FakeCanvas:
         self.rectangles[item - 1][1].update(options)
 
 
+class CountingCanvas(FakeCanvas):
+    def __init__(self, parent, **options):
+        super().__init__(parent, **options)
+        CanvasTk.created_canvases += 1
+
+
 class CanvasTk:
-    Canvas = FakeCanvas
+    created_canvases = 0
+    Canvas = CountingCanvas
     Label = FakeLabel
 
 
-def test_tkinter_view_uses_one_canvas_for_the_fixed_grid():
+class FakeWindow(FakeRoot):
+    def __init__(self):
+        self.mainloop_called = False
+
+    def geometry(self, value):
+        self.geometry_value = value
+
+    def mainloop(self):
+        self.mainloop_called = True
+
+
+class LaunchTk(CanvasTk):
+    window = None
+
+    class Tk(FakeWindow):
+        def __init__(self):
+            super().__init__()
+            LaunchTk.window = self
+
+
+def test_grid_story_001_s1_use_one_canvas_for_fixed_grid():
     # GIVEN
-    FakeCanvas.instances.clear()
+    CanvasTk.created_canvases = 0
 
     # WHEN
     TkinterGridView(FakeRoot(), 50, 50, lambda row, col: None, tk_module=CanvasTk)
 
     # THEN
-    assert len(FakeCanvas.instances) == 1
+    assert CanvasTk.created_canvases == 1
 
 
-def test_tkinter_application_sizes_window_for_grid_and_generation_label():
+def test_grid_story_001_s1_start_local_tkinter_application():
+    # GIVEN
+    LaunchTk.window = None
+
+    # WHEN
+    application = main(tk_module=LaunchTk)
+
+    # THEN
+    assert application.grid_state.rows == 50
+    assert LaunchTk.window.mainloop_called is True
+
+
+def test_grid_story_001_s1_size_window_for_grid_and_generation_label():
     # GIVEN
     root = GeometryRoot()
     grid_state = GridState()
@@ -90,11 +129,10 @@ def test_tkinter_application_sizes_window_for_grid_and_generation_label():
 
     # THEN
     assert root.geometry_value == "600x630"
-    assert application.view.canvas.options["width"] == 600
-    assert application.view.canvas.options["height"] == 600
+    assert application.view.canvas_dimensions == (600, 600)
 
 
-def test_tkinter_application_renders_alive_cell_with_canvas_fill_color():
+def test_grid_story_001_s1_render_alive_cell_with_canvas_fill_color():
     # GIVEN
     application = GameOfLifeApplication(
         FakeRoot(), grid_state=GridState(rows=2, cols=2), tk_module=CanvasTk
@@ -105,8 +143,7 @@ def test_tkinter_application_renders_alive_cell_with_canvas_fill_color():
     application.view.canvas.bindings["<Button-1>"](event)
 
     # THEN
-    rectangle_id = application.view._rectangles[(1, 1)]
-    assert application.view.canvas.rectangles[rectangle_id - 1][1]["fill"] == "black"
+    assert application.view.cell_color(1, 1) == "black"
 
 
 def test_grid_story_001_s1_configure_cell_through_tkinter_ui():
@@ -143,5 +180,4 @@ def test_grid_story_001_s2_toggle_configured_cell_back_to_dead():
     assert grid_state.is_alive(1, 1) is False
     assert grid_state.is_alive(0, 0) is True
     assert grid_state.generation == 0
-    rectangle_id = application.view._rectangles[(1, 1)]
-    assert application.view.canvas.rectangles[rectangle_id - 1][1]["fill"] == "white"
+    assert application.view.cell_color(1, 1) == "white"
