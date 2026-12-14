@@ -5,3 +5,6 @@ class GridState:
 
     def set_cell(self, row, col, alive):
         self.cells[row][col] = alive
+
+    def is_alive(self, row, col):
+        return self.cells[row][col]

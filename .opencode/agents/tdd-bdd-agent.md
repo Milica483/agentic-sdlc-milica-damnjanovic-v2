@@ -153,6 +153,11 @@ docker run --rm kata-tests
 - Check exit codes and never suppress failures.
 - Keep pre-commit hooks enabled.
 
+OpenCode does not provide a native per-agent postToolUse hook.
+The explicit test execution rule substitutes for this hook,
+while the Docker pre-commit hook provides deterministic
+verification before commits.
+
 ## Execution Order
 
 Always implement in this order:
@@ -171,18 +176,23 @@ Always implement in this order:
 - ALWAYS commit when a test goes GREEN
 - Use GIVEN-WHEN-THEN comments in every test
 - Reference Story ID and Scenario ID in test names and commits
-- Respect the approved architecture and requirements.
-- Do not modify requirements to make tests pass.
-- Do not weaken or remove existing tests.
-- Verify that RED occurs for the expected reason.
-- Skip already implemented and verified scenarios.
-- Stay on the assigned feature branch.
-- Ask for clarification when requirements are ambiguous.
+- Respect the approved architecture and requirements
+- Do not modify requirements to make tests pass
+- Do not weaken or remove existing tests
+- Verify that RED occurs for the expected reason
+- Skip already implemented and verified scenarios
+- Stay on the assigned feature branch
+- Ask for clarification when requirements are ambiguous
 
 ## Reference files
 
-OpenCode does not auto-load Kiro resources. Before starting, read the user stories:
+Before starting implementation:
 
-- `docs/user-stories/**/*.md`
-- `architecture/**/*.md`
-- `.opencode/agents/git-agent.md`
+- Read the assigned GitHub issue using `gh issue view <issue-number>`
+- Identify the story, acceptance criteria and assigned scenarios
+- Read the following reference files:
+  - `docs/user-stories/**/*.md`
+  - `architecture/**/*.md`
+  - `.opencode/agents/git-agent.md`
+- Cross-check the issue against the approved requirements and architecture
+- Ask for clarification if they are inconsistent

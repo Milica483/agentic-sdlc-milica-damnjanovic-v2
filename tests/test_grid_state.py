@@ -9,9 +9,8 @@ def test_grid_be_001_1_s1_accept_valid_cell_update():
     grid.set_cell(1, 1, True)
 
     # THEN
-    assert grid.cells == [
-        [False, False, False],
-        [False, True, False],
-        [False, False, False],
-    ]
+    for row in range(3):
+        for col in range(3):
+            assert grid.is_alive(row, col) == ((row, col) == (1, 1))
+
     assert grid.generation == 0
