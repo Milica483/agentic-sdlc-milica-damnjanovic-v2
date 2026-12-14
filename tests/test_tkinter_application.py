@@ -124,3 +124,24 @@ def test_grid_story_001_s1_configure_cell_through_tkinter_ui():
     assert grid_state.generation == 0
     assert application.view.cell_button(1, 1).options["background"] == "black"
     assert application.view.generation_label.options["text"] == "Generation: 0"
+
+
+def test_grid_story_001_s2_toggle_configured_cell_back_to_dead():
+    # GIVEN
+    grid_state = GridState(rows=2, cols=2)
+    grid_state.set_cell(1, 1, True)
+    grid_state.set_cell(0, 0, True)
+    application = GameOfLifeApplication(
+        FakeRoot(), grid_state=grid_state, tk_module=CanvasTk
+    )
+
+    # WHEN
+    event = type("Event", (), {"x": 18, "y": 18})()
+    application.view.canvas.bindings["<Button-1>"](event)
+
+    # THEN
+    assert grid_state.is_alive(1, 1) is False
+    assert grid_state.is_alive(0, 0) is True
+    assert grid_state.generation == 0
+    rectangle_id = application.view._rectangles[(1, 1)]
+    assert application.view.canvas.rectangles[rectangle_id - 1][1]["fill"] == "white"
