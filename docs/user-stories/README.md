@@ -198,7 +198,22 @@ For each approved bundle, use the architecture-required order:
 The existing `SIMULATION-STORY-001` bundle contains its
 implementation-oriented sub-stories. All six bundles are documentation
 complete; implementation progress is tracked separately and is currently
-`0/6`.
+`1/6`.
+
+### Implementation Progress
+
+| Story | Status | Verified scenarios |
+|---|---|---:|
+| GRID-STORY-001 | Complete | 6/6 |
+| SIMULATION-STORY-001 | Not started | 0/— |
+| UI-STORY-001 | Not started | 0/— |
+| GRID-STORY-002 | Not started | 0/— |
+| UI-STORY-002 | Not started | 0/— |
+| UI-STORY-003 | Not started | 0/— |
+
+`GRID-STORY-001` is complete through INFRA, BE, FE, and end-to-end
+verification. The verified implementation includes 15 passing local tests,
+15 passing Docker tests, and passing pre-commit checks.
 
 The shared simulation infrastructure also includes
 [`SIMULATION-INFRA-001.3`](simulation.md#simulation-infra-0013-local-logging-and-diagnostics)
@@ -213,7 +228,7 @@ logging, or network service.
 | Core story bundles approved | 2 | 2 |
 | Supporting story bundles approved | 4 | 4 |
 | Overall story bundles approved | 6 | 6 |
-| Story bundles implementation-complete | 0 | 6 |
+| Story bundles implementation-complete | 1 | 6 |
 | Documented acceptance scenarios | 43 | 43 |
 
 The scenario count was `39` before the Docker-based additions to the shared

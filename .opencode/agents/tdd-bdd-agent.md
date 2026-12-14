@@ -183,6 +183,9 @@ Always implement in this order:
 - Skip already implemented and verified scenarios
 - Stay on the assigned feature branch
 - Ask for clarification when requirements are ambiguous
+- Verify all acceptance criteria before marking a scenario as complete
+- Use test doubles where appropriate, but distinguish
+  simulated behavior from implemented functionality
 
 ## Reference files
 
