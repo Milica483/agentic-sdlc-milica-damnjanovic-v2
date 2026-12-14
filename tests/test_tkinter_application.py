@@ -66,6 +66,9 @@ class FakeCanvas:
     def itemconfigure(self, item, **options):
         self.rectangles[item - 1][1].update(options)
 
+    def itemcget(self, item, option):
+        return self.rectangles[item - 1][1][option]
+
 
 class CountingCanvas(FakeCanvas):
     def __init__(self, parent, **options):
@@ -160,6 +163,27 @@ def test_grid_story_001_s1_render_alive_cell_with_canvas_fill_color():
 
     # THEN
     assert application.view.cell_color(1, 1) == "black"
+
+
+def test_grid_story_001_s1_cell_color_reads_canvas_fill():
+    # GIVEN
+    application = GameOfLifeApplication(
+        FakeRoot(), grid_state=GridState(rows=2, cols=2), tk_module=CanvasTk
+    )
+    observed = []
+
+    def itemcget(item, option):
+        observed.append((item, option))
+        return "canvas-fill"
+
+    application.view.canvas.itemcget = itemcget
+
+    # WHEN
+    color = application.view.cell_color(1, 1)
+
+    # THEN
+    assert color == "canvas-fill"
+    assert observed[0][1] == "fill"
 
 
 def test_grid_story_001_s1_configure_cell_through_tkinter_ui():

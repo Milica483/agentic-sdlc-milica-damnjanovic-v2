@@ -10,7 +10,7 @@ class _CellHandle:
 
     @property
     def options(self):
-        return {"background": self._view._cell_colors[(self._row, self._col)]}
+        return {"background": self._view.cell_color(self._row, self._col)}
 
     def invoke(self):
         self._view._on_cell_selected(self._row, self._col)
@@ -28,9 +28,6 @@ class TkinterGridView:
         self._on_cell_selected = on_cell_selected
         self._cell_size = cell_size
         self._canvas_dimensions = (cols * cell_size, rows * cell_size)
-        self._cell_colors = {
-            (row, col): "white" for row in range(rows) for col in range(cols)
-        }
         self._rectangles = {}
         self.canvas = tk_module.Canvas(
             parent,
@@ -66,11 +63,10 @@ class TkinterGridView:
         return self._canvas_dimensions
 
     def cell_color(self, row, col):
-        return self._cell_colors[(row, col)]
+        return self.canvas.itemcget(self._rectangles[(row, col)], "fill")
 
     def render_cell(self, row, col, alive):
         color = "black" if alive else "white"
-        self._cell_colors[(row, col)] = color
         self.canvas.itemconfigure(self._rectangles[(row, col)], fill=color)
 
     def render_generation(self, generation):
