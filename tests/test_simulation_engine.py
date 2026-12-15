@@ -16,3 +16,16 @@ def test_simulation_be_001_1_s1_apply_conways_rules_without_mutating_input():
         expected[row][2] = True
     assert result == expected
     assert grid == original_grid
+
+
+def test_simulation_be_001_1_s2_treat_boundary_neighbors_as_dead_without_wrapping():
+    # GIVEN
+    grid = [[False] * 50 for _ in range(50)]
+    for row, col in ((0, 0), (0, 49), (49, 0)):
+        grid[row][col] = True
+
+    # WHEN
+    result = calculate_next_generation(grid)
+
+    # THEN
+    assert not any(any(row) for row in result)
