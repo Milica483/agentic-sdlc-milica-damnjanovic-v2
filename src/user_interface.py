@@ -5,6 +5,9 @@ class UserInterface:
         self.is_running = False
 
     def initialize(self):
+        self.refresh()
+
+    def refresh(self):
         for row in range(self.grid_state.rows):
             for col in range(self.grid_state.cols):
                 self.view.render_cell(row, col, self.grid_state.is_alive(row, col))
@@ -18,7 +21,4 @@ class UserInterface:
 
     def handle_next_generation(self):
         self.grid_state.advance()
-        for row in range(self.grid_state.rows):
-            for col in range(self.grid_state.cols):
-                self.view.render_cell(row, col, self.grid_state.is_alive(row, col))
-        self.view.render_generation(self.grid_state.generation)
+        self.refresh()
