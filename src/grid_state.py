@@ -1,3 +1,6 @@
+from src.simulation_engine import calculate_next_generation
+
+
 class GridState:
     def __init__(self, rows=50, cols=50):
         self._rows = rows
@@ -24,3 +27,7 @@ class GridState:
 
     def is_alive(self, row, col):
         return self.cells[row][col]
+
+    def advance(self):
+        self.cells = calculate_next_generation(self.cells)
+        self.generation += 1
