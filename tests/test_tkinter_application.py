@@ -79,6 +79,7 @@ class CountingCanvas(FakeCanvas):
 class CanvasTk:
     created_canvases = 0
     Canvas = CountingCanvas
+    Button = FakeButton
     Label = FakeLabel
 
 

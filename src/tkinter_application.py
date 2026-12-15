@@ -18,7 +18,14 @@ class _CellHandle:
 
 class TkinterGridView:
     def __init__(
-        self, parent, rows, cols, on_cell_selected, tk_module=None, cell_size=12
+        self,
+        parent,
+        rows,
+        cols,
+        on_cell_selected,
+        tk_module=None,
+        cell_size=12,
+        on_next_generation=None,
     ):
         if tk_module is None:
             import tkinter as tk
@@ -54,6 +61,10 @@ class TkinterGridView:
 
         self.generation_label = tk_module.Label(parent, text="Generation: 0")
         self.generation_label.grid(row=1, column=0)
+        self.next_generation_button = tk_module.Button(
+            parent, text="Next Generation", command=on_next_generation
+        )
+        self.next_generation_button.grid(row=2, column=0)
 
     def cell_button(self, row, col):
         return _CellHandle(self, row, col)
@@ -88,6 +99,7 @@ class GameOfLifeApplication:
             self.grid_state.cols,
             self._handle_cell_selection,
             tk_module=tk_module,
+            on_next_generation=self._handle_next_generation,
         )
         if hasattr(root, "geometry"):
             root.geometry(
@@ -98,6 +110,9 @@ class GameOfLifeApplication:
 
     def _handle_cell_selection(self, row, col):
         self.user_interface.handle_cell_selection(row, col)
+
+    def _handle_next_generation(self):
+        self.user_interface.handle_next_generation()
 
 
 def main(tk_module=None):
