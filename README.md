@@ -30,3 +30,21 @@ java -jar "$HOME/.local/share/plantuml/plantuml.jar" -tsvg architecture/diagrams
 
 The pre-commit hook automatically generates and validates SVG
 files when committing PlantUML diagrams.
+
+## Local Docker deployment
+
+Docker is the supported local deployment boundary for the Tkinter application.
+Start the application and its browser-accessible virtual display with:
+
+```bash
+docker compose up --build
+```
+
+Open [http://localhost:6080/vnc.html](http://localhost:6080/vnc.html) in a
+browser. The Compose port mapping binds noVNC to the local host only.
+
+Stop the disposable deployment with:
+
+```bash
+docker compose down
+```
