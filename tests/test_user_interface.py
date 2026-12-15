@@ -2,6 +2,31 @@ from src.user_interface import UserInterface
 from tests.fakes import RecordingView
 
 
+def test_ui_story_001_s1_display_initial_dead_grid_and_zero_generation():
+    # GIVEN
+    grid_state = type(
+        "InitialGridState",
+        (),
+        {
+            "rows": 2,
+            "cols": 3,
+            "generation": 0,
+            "is_alive": lambda self, row, col: False,
+        },
+    )()
+    view = RecordingView()
+
+    # WHEN
+    user_interface = UserInterface(grid_state, view)
+    user_interface.initialize()
+
+    # THEN
+    assert view.rendered_cells == [
+        (row, col, False) for row in range(2) for col in range(3)
+    ]
+    assert view.rendered_generations == [0]
+
+
 class RecordingGridState:
     def __init__(self):
         self._alive = False
