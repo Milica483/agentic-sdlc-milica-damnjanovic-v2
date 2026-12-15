@@ -205,6 +205,12 @@ Always implement in this order:
 - Verify all acceptance criteria before marking a scenario as complete
 - Use test doubles where appropriate, but distinguish
   simulated behavior from implemented functionality
+- NEVER group multiple new tests into a single commit,
+  even if they belong to the same scenario or feature.
+- Completing an entire story autonomously does not override
+  the individual GREEN commit requirement.
+- Before completing a story, verify that every newly added
+  test has its own GREEN commit.
 
 ## Reference files
 
