@@ -67,6 +67,7 @@ process with in-memory state.
 `SIMULATION-INFRA-001.1` is the shared infrastructure story for both the local
 Python/Tkinter runtime and the Module 4 Docker-based build/test environment.
 Its scenarios cover Docker image construction, dependency installation,
+successful Docker/noVNC application startup, localhost-only browser access,
 containerized pytest execution, and the `src/`/`tests/` structure required for
 pytest discovery. The implementation is aligned with the existing
 [Module 4 CI workflow](../../.github/workflows/ci.yml), [Dockerfile](../../Dockerfile),
@@ -229,9 +230,10 @@ logging, or network service.
 | Supporting story bundles approved | 4 | 4 |
 | Overall story bundles approved | 6 | 6 |
 | Story bundles implementation-complete | 1 | 6 |
-| Documented acceptance scenarios | 43 | 43 |
+| Documented acceptance scenarios | 45 | 45 |
 
 The scenario count was `39` before the Docker-based additions to the shared
-`SIMULATION-INFRA-001.1` story. Four new independently testable infrastructure
+`SIMULATION-INFRA-001.1` story. Six new independently testable infrastructure
 scenarios now cover image building, dependency installation, containerized test
-execution, and pytest discovery.
+execution, pytest discovery, successful Docker/noVNC startup, and localhost-only
+browser access.

@@ -31,8 +31,15 @@ These decisions are accepted and are not revisited by this architecture.
 
 ## 2.3 Technical Constraints
 
-- The application runs as a local desktop process; no server or network
-  service is required.
+- The application runs locally in a Docker container. Docker is the deployment
+  and packaging boundary; it does not change the application's modular-monolith
+  architecture or its Python/Tkinter technology decisions.
+- The container exposes the desktop UI locally through noVNC. The user
+  interacts with the Tkinter application from a standard web browser connected
+  to the locally published noVNC endpoint.
+- The deployment must be usable on supported host platforms through a
+  platform-independent Docker workflow. Host-specific GUI integration is not a
+  deployment prerequisite.
 - Grid state is held in memory and is lost when the application closes.
 - Tkinter owns the UI event loop. Automatic advancement uses Tkinter's
   scheduling facilities, such as `after`, rather than introducing threads or
@@ -46,7 +53,8 @@ These decisions are accepted and are not revisited by this architecture.
 The architecture does not include:
 
 - Persistent storage or pattern files.
-- Remote APIs, authentication, or multi-user access.
+- Remote APIs, authentication, or multi-user access. noVNC is restricted to
+  local access and is only a browser transport for the local desktop UI.
 - Distributed or independently deployable components.
 - A requirement to support an unbounded grid.
 
@@ -57,4 +65,5 @@ The architecture does not include:
 - Tests should cover the rules, state transitions, controls, and generation
   count without requiring a running graphical session where avoidable.
 - Changes must preserve the simple architecture and avoid technologies that do
-  not directly support the stated requirements.
+  not directly support the stated requirements. Docker and noVNC are deployment
+  concerns only and must not introduce application-level service boundaries.

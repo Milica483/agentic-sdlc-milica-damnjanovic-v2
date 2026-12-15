@@ -1,15 +1,19 @@
 @startuml deployment-local
 !include <C4/C4_Deployment>
 
-Person(user, "User", "Runs and operates the desktop application")
+Person(user, "User", "Runs and operates the local browser-based application")
 
-Deployment_Node(localMachine, "User's Computer", "Desktop operating system") {
-    Deployment_Node(pythonRuntime, "Python Runtime", "Python 3.12") {
-        Container(gameOfLifeApp, "Game of Life Desktop Application", "Tkinter modular monolith", "Runs the UI, simulation engine, grid state, and Tkinter event loop")
+Deployment_Node(localMachine, "User's Computer", "Supported host operating system") {
+    Deployment_Node(dockerEngine, "Docker Engine", "Docker") {
+        Container(gameOfLifeApp, "Game of Life Desktop Application", "Python 3.12, Tkinter", "Runs the UI, simulation engine, grid state, and Tkinter event loop")
+        Container(virtualDisplay, "Virtual Display", "X virtual display", "Provides a display for the Tkinter desktop application")
+        Container(noVnc, "noVNC Bridge", "noVNC/websockify", "Publishes the local desktop display to a browser")
     }
 }
 
-Rel(user, gameOfLifeApp, "Runs and interacts with")
+Rel(user, noVnc, "Opens local endpoint and interacts through")
+Rel(noVnc, virtualDisplay, "Reads display via VNC/WebSocket")
+Rel(gameOfLifeApp, virtualDisplay, "Renders Tkinter UI")
 
 SHOW_LEGEND()
 @enduml

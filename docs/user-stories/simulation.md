@@ -147,7 +147,9 @@
 **Architecture References:**
 - [Chapter 7.2 — Deployment Nodes](../../architecture/07-deployment-view.md#72-deployment-nodes)
 - [Chapter 7.1 — Deployment Overview](../../architecture/07-deployment-view.md#71-deployment-overview)
+- [Chapter 7.3 — Runtime and Scheduling](../../architecture/07-deployment-view.md#73-runtime-and-scheduling)
 - [Chapter 9 — ADR-001](../../architecture/09-architecture-decisions.md#adr-001-technology-stack-and-architecture)
+- [Chapter 9 — ADR-005](../../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
 - [Chapter 10.3 — Verification Approach](../../architecture/10-quality-requirements.md#103-verification-approach)
 
 **AS A** developer
@@ -238,6 +240,39 @@
   tests.
 * Test discovery succeeds without requiring a GUI session or external service.
 
+### SCENARIO 6: Successful Docker/noVNC application startup
+
+**Scenario ID**: SIMULATION-INFRA-001.1-S6
+
+**GIVEN**
+* The local Docker image contains the Python 3.12 Tkinter application.
+* Docker is available on the supported host.
+
+**WHEN**
+* The developer starts the documented Docker application deployment.
+
+**THEN**
+* The virtual display starts successfully.
+* The Python application process starts successfully inside the container.
+* The noVNC/websockify bridge starts successfully.
+* The deployment reports the local browser endpoint as available.
+
+### SCENARIO 7: Functional browser access through a localhost-only endpoint
+
+**Scenario ID**: SIMULATION-INFRA-001.1-S7
+
+**GIVEN**
+* The Docker application deployment and noVNC bridge are running.
+* The noVNC endpoint is bound to the local host only.
+
+**WHEN**
+* The user opens the localhost noVNC endpoint in a standard browser.
+
+**THEN**
+* The Tkinter application is usable through the browser.
+* Browser interaction reaches the application through the noVNC bridge.
+* The endpoint is not exposed on a non-local host interface.
+
 ### SIMULATION-INFRA-001.2: In-Memory Grid Storage
 
 **Parent:** SIMULATION-STORY-001
@@ -245,6 +280,7 @@
 **Architecture References:**
 - [Chapter 7.4 — Data and Lifecycle](../../architecture/07-deployment-view.md#74-data-and-lifecycle)
 - [Chapter 8.6 — Configuration](../../architecture/08-cross-cutting-concepts.md#86-configuration)
+- [Chapter 9 — ADR-005](../../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
 
 **AS A** developer
 **I WANT** grid state to be initialized in memory
@@ -275,6 +311,8 @@
 - [Chapter 8.3 — Error Handling](../../architecture/08-cross-cutting-concepts.md#83-error-handling)
 - [Chapter 8.4 — Logging and Diagnostics](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostics)
 - [Chapter 7.1 — Deployment Overview](../../architecture/07-deployment-view.md#71-deployment-overview)
+- [Chapter 7.5 — Operational Implications](../../architecture/07-deployment-view.md#75-operational-implications)
+- [Chapter 9 — ADR-005](../../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
 
 **AS A** developer
 **I WANT** simple diagnostic logging within the local application process

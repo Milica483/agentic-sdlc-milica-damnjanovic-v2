@@ -8,7 +8,9 @@ simulation rules, schedules automatic advancement, and presents the current
 grid and generation count to the user.
 
 The system does not persist data and does not communicate with external
-services. All interaction occurs through the Tkinter user interface.
+services. In the local Docker deployment, browser interaction is carried by a
+noVNC display bridge; the application interaction remains the Tkinter user
+interface.
 
 ## 3.2 System Context
 
@@ -24,8 +26,9 @@ simulation of generations.
 
 ### External systems
 
-There are no external systems in scope. The application is self-contained and
-uses only in-memory state.
+There are no external application systems in scope. Docker, the virtual
+display, and noVNC are deployment infrastructure on the user's computer, not
+business systems or application dependencies.
 
 ## 3.3 System Context Diagram
 

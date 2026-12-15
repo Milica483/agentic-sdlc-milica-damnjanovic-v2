@@ -3,8 +3,9 @@
 ## 5.1 Level 1: System
 
 At the system level, the Game of Life is a single local desktop application.
-The User interacts with it through Tkinter to configure, control, and observe
-the simulation. There are no external systems or runtime services.
+The User interacts with its Tkinter UI through the local Docker/noVNC
+deployment path to configure, control, and observe the simulation. There are no
+external application systems or application-level runtime services.
 
 The system context is shown in
 [Chapter 3](03-system-scope-and-context.md#33-system-context-diagram).

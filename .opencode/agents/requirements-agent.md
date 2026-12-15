@@ -159,17 +159,19 @@ Rules:
 
 ### Local Docker-Based Infrastructure
 
-- Use Docker as the local build and test environment.
+- Use Docker for local application deployment, build and testing.
 - Define infrastructure acceptance scenarios for:
   - Successful Docker image build.
   - Correct dependency installation.
+  - Functional application execution through Docker.
   - Test execution inside the Docker container.
   - Project structure supporting pytest discovery.
+- Define any runtime configuration required for local deployment.
 - Reference the existing CI/CD pipeline.
 - Do not introduce cloud deployment infrastructure
   unless explicitly required by the architecture.
-- Distinguish the application runtime from the
-  containerized testing environment.
+- Keep application execution and test execution separate.
+- Reuse shared Docker infrastructure across story bundles.
 
 ## Architecture Reference Rules
 
@@ -182,6 +184,10 @@ Rules:
 - Identify missing, inconsistent or ambiguous requirements
   and ask the user before proceeding.
 - Do not modify the architecture without user approval.
+- Preserve existing scenario IDs and their meaning.
+- Assign new IDs to newly introduced scenarios.
+- Prefer reusing existing scenarios over introducing redundant ones.
+- Verify that all relevant architectural requirements remain covered after any scenario update.
 
 ## Output Format
 

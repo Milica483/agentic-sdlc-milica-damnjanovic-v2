@@ -134,6 +134,7 @@
 **Architecture References:**
 - [Chapter 7.2 — Deployment Nodes](../../architecture/07-deployment-view.md#72-deployment-nodes)
 - [Chapter 7.4 — Data and Lifecycle](../../architecture/07-deployment-view.md#74-data-and-lifecycle)
+- [Chapter 9 — ADR-005](../../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
 - [Chapter 8.6 — Configuration](../../architecture/08-cross-cutting-concepts.md#86-configuration)
 
 The Python 3.12, Tkinter, pytest, and in-memory storage requirements are
@@ -301,6 +302,7 @@ or storage infrastructure, Docker image, dependency, or test-runner stories.
 **Architecture References:**
 - [Chapter 7.4 — Data and Lifecycle](../../architecture/07-deployment-view.md#74-data-and-lifecycle)
 - [Chapter 8.6 — Configuration](../../architecture/08-cross-cutting-concepts.md#86-configuration)
+- [Chapter 9 — ADR-005](../../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
 
 The existing
 [`SIMULATION-INFRA-001.2`](simulation.md#simulation-infra-0012-in-memory-grid-storage)

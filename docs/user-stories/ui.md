@@ -98,7 +98,9 @@
 
 **Architecture References:**
 - [Chapter 7.1 — Deployment Overview](../../architecture/07-deployment-view.md#71-deployment-overview)
+- [Chapter 7.2 — Deployment Nodes](../../architecture/07-deployment-view.md#72-deployment-nodes)
 - [Chapter 7.3 — Runtime and Scheduling](../../architecture/07-deployment-view.md#73-runtime-and-scheduling)
+- [Chapter 9 — ADR-005](../../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
 
 The local Python 3.12 and Tkinter runtime requirements are already covered by
 the preserved shared infrastructure story
@@ -262,6 +264,7 @@ introduced.
 - [Chapter 7.1 — Deployment Overview](../../architecture/07-deployment-view.md#71-deployment-overview)
 - [Chapter 7.3 — Runtime and Scheduling](../../architecture/07-deployment-view.md#73-runtime-and-scheduling)
 - [Chapter 9 — ADR-003](../../architecture/09-architecture-decisions.md#adr-003-use-tkinter-scheduling-without-additional-concurrency)
+- [Chapter 9 — ADR-005](../../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
 
 The existing shared Python/Tkinter runtime coverage in
 [`SIMULATION-INFRA-001.1`](simulation.md#simulation-infra-0011-execution-environment)
@@ -417,6 +420,7 @@ are introduced.
 **Architecture References:**
 - [Chapter 7.3 — Runtime and Scheduling](../../architecture/07-deployment-view.md#73-runtime-and-scheduling)
 - [Chapter 9 — ADR-003](../../architecture/09-architecture-decisions.md#adr-003-use-tkinter-scheduling-without-additional-concurrency)
+- [Chapter 9 — ADR-005](../../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
 
 The shared Tkinter scheduling runtime covered by
 [`SIMULATION-INFRA-001.1`](simulation.md#simulation-infra-0011-execution-environment)
