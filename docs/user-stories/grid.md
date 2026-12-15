@@ -141,10 +141,14 @@ already covered by the preserved shared infrastructure stories
 [`SIMULATION-INFRA-001.1`](simulation.md#simulation-infra-0011-execution-environment)
 and
 [`SIMULATION-INFRA-001.2`](simulation.md#simulation-infra-0012-in-memory-grid-storage).
+The Docker image build, dependency installation, containerized test execution,
+and pytest project-structure requirements are also covered by
+[`SIMULATION-INFRA-001.1`](simulation.md#simulation-infra-0011-execution-environment)
+and reused here.
 Local diagnostic logging is covered by the shared infrastructure story
 [`SIMULATION-INFRA-001.3`](simulation.md#simulation-infra-0013-local-logging-and-diagnostics).
 This story reuses those requirements and does not introduce duplicate runtime
-or storage infrastructure.
+or storage infrastructure, Docker image, dependency, or test-runner stories.
 
 ### Acceptance Scenarios
 
