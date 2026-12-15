@@ -114,6 +114,21 @@ def test_grid_story_001_s1_use_one_canvas_for_fixed_grid():
     assert CanvasTk.created_canvases == 1
 
 
+def test_ui_infra_001_1_s1_render_in_single_local_application_process():
+    # GIVEN
+    grid_state = GridState(rows=2, cols=2)
+
+    # WHEN
+    application = GameOfLifeApplication(
+        FakeRoot(), grid_state=grid_state, tk_module=CanvasTk
+    )
+
+    # THEN
+    assert application.user_interface.grid_state is grid_state
+    assert application.user_interface.view is application.view
+    assert application.view.generation_label.options["text"] == "Generation: 0"
+
+
 def test_grid_story_001_s1_start_local_tkinter_application():
     # GIVEN
     LaunchTk.window = None
