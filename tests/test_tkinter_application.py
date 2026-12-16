@@ -76,6 +76,36 @@ def test_ui_fe_002_1_s1_start_control_activates_automatic_simulation():
     assert len(root.scheduled) == 1
 
 
+def test_ui_fe_003_1_s1_pause_control_cancels_active_automatic_simulation():
+    # GIVEN
+    class SchedulingRoot(GeometryRoot):
+        def __init__(self):
+            self.scheduled = []
+            self.cancelled = []
+
+        def after(self, delay, callback):
+            self.scheduled.append((delay, callback))
+            return "callback-1"
+
+        def after_cancel(self, callback_id):
+            self.cancelled.append(callback_id)
+
+    root = SchedulingRoot()
+    application = GameOfLifeApplication(
+        root, grid_state=GridState(rows=1, cols=1), tk_module=CanvasTk
+    )
+    application.view.start_button.invoke()
+
+    # WHEN
+    application.view.pause_button.invoke()
+
+    # THEN
+    assert application.view.pause_button.options["text"] == "Pause"
+    assert root.cancelled == ["callback-1"]
+    assert application.user_interface.is_running is False
+    assert application.user_interface.scheduled_callback is None
+
+
 class FakeRoot:
     pass
 
