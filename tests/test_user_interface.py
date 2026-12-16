@@ -182,6 +182,38 @@ def test_ui_be_003_1_s2_pause_without_callback_is_safe_and_unchanged():
     assert grid_state.generation == 4
 
 
+def test_ui_story_003_s1_paused_callback_does_not_advance_simulation():
+    # GIVEN
+    class SchedulingView(RecordingView):
+        def __init__(self):
+            super().__init__()
+            self.scheduled = []
+            self.cancelled_callbacks = []
+
+        def after(self, delay, callback):
+            self.scheduled.append(callback)
+            return "callback-1"
+
+        def after_cancel(self, callback_id):
+            self.cancelled_callbacks.append(callback_id)
+
+    grid_state = RecordingGridState()
+    grid_state.rows = 1
+    grid_state.cols = 1
+    view = SchedulingView()
+    user_interface = UserInterface(grid_state, view)
+    user_interface.handle_start()
+
+    # WHEN
+    user_interface.handle_pause()
+    view.scheduled[0]()
+
+    # THEN
+    assert grid_state.advance_called is False
+    assert view.cancelled_callbacks == ["callback-1"]
+    assert view.scheduled == [view.scheduled[0]]
+
+
 def test_ui_story_001_s1_display_initial_dead_grid_and_zero_generation():
     # GIVEN
     grid_state = type(
