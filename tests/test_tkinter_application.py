@@ -1,3 +1,4 @@
+import logging
 import runpy
 import sys
 from pathlib import Path
@@ -104,6 +105,20 @@ def test_ui_fe_003_1_s1_pause_control_cancels_active_automatic_simulation():
     assert root.cancelled == ["callback-1"]
     assert application.user_interface.is_running is False
     assert application.user_interface.scheduled_callback is None
+
+
+def test_simulation_infra_001_3_s1_log_application_startup_and_shutdown(caplog):
+    # GIVEN
+    caplog.set_level(logging.INFO)
+    LaunchTk.window = None
+
+    # WHEN
+    main(tk_module=LaunchTk)
+
+    # THEN
+    messages = [record.getMessage() for record in caplog.records]
+    assert "application started" in messages
+    assert "application shut down" in messages
 
 
 class FakeRoot:

@@ -1,5 +1,9 @@
+import logging
+
 from src.grid_state import GridState
 from src.user_interface import UserInterface
+
+logger = logging.getLogger(__name__)
 
 
 class _CellHandle:
@@ -162,7 +166,11 @@ def main(tk_module=None):
 
     root = tk_module.Tk()
     application = GameOfLifeApplication(root, tk_module=tk_module)
-    root.mainloop()
+    logger.info("application started")
+    try:
+        root.mainloop()
+    finally:
+        logger.info("application shut down")
     return application
 
 
