@@ -28,6 +28,9 @@ class GridState:
     def is_alive(self, row, col):
         return self.cells[row][col]
 
+    def get_state(self):
+        return [row[:] for row in self.cells], self.generation
+
     def advance(self):
         self.cells = calculate_next_generation(self.cells)
         self.generation += 1

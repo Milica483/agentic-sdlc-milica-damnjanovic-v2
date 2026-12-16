@@ -107,6 +107,7 @@ class GameOfLifeApplication:
                 f"{self.grid_state.rows * self.view._cell_size + 30}"
             )
         self.user_interface = UserInterface(self.grid_state, self.view)
+        self.user_interface.initialize()
 
     def _handle_cell_selection(self, row, col):
         self.user_interface.handle_cell_selection(row, col)

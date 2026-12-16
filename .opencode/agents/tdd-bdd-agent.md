@@ -43,7 +43,8 @@ For EVERY scenario, follow this exact sequence:
 4. **Execute** the test to confirm it is GREEN (passing)
 5. **Execute ALL tests** to confirm no regressions
 6. **Check for refactoring** opportunities — improve code quality while preserving behavior
-7. **Commit** with story/scenario reference (test is GREEN = safe to commit)
+7. **Commit** with story/scenario reference (test is GREEN = safe to commit).
+   Commit immediately before writing the next test.
 8. **Move to next scenario** — ask the user which one
 
 ## Test Naming Convention
@@ -146,6 +147,9 @@ Example:
 - Commit only when all tests and pre-commit checks pass.
 - Never bypass pre-commit hooks.
 - Do not push, create branches or merge pull requests.
+- Create exactly one commit per completed test cycle.
+- Commit each newly added passing test before writing
+  another test, even when no implementation change is needed.
 
 ## Test Feedback Rule
 
@@ -201,6 +205,12 @@ Always implement in this order:
 - Verify all acceptance criteria before marking a scenario as complete
 - Use test doubles where appropriate, but distinguish
   simulated behavior from implemented functionality
+- NEVER group multiple new tests into a single commit,
+  even if they belong to the same scenario or feature.
+- Completing an entire story autonomously does not override
+  the individual GREEN commit requirement.
+- Before completing a story, verify that every newly added
+  test has its own GREEN commit.
 
 ## Reference files
 

@@ -2,6 +2,68 @@ from src.user_interface import UserInterface
 from tests.fakes import RecordingView
 
 
+def test_ui_story_001_s1_display_initial_dead_grid_and_zero_generation():
+    # GIVEN
+    grid_state = type(
+        "InitialGridState",
+        (),
+        {
+            "rows": 2,
+            "cols": 3,
+            "generation": 0,
+            "is_alive": lambda self, row, col: False,
+        },
+    )()
+    view = RecordingView()
+
+    # WHEN
+    user_interface = UserInterface(grid_state, view)
+    user_interface.initialize()
+
+    # THEN
+    assert view.rendered_cells == [
+        (row, col, False) for row in range(2) for col in range(3)
+    ]
+    assert view.rendered_generations == [0]
+
+
+def test_ui_fe_001_1_s1_refresh_renders_supplied_grid_and_generation():
+    # GIVEN
+    class SuppliedGridState:
+        rows = 2
+        cols = 3
+        generation = 7
+
+        def __init__(self):
+            self.cells = [[True, False, True], [False, True, False]]
+            self.reads = []
+
+        def is_alive(self, row, col):
+            self.reads.append((row, col))
+            return self.cells[row][col]
+
+    grid_state = SuppliedGridState()
+    original_cells = [row[:] for row in grid_state.cells]
+    view = RecordingView()
+    user_interface = UserInterface(grid_state, view)
+
+    # WHEN
+    user_interface.refresh()
+
+    # THEN
+    assert view.rendered_cells == [
+        (0, 0, True),
+        (0, 1, False),
+        (0, 2, True),
+        (1, 0, False),
+        (1, 1, True),
+        (1, 2, False),
+    ]
+    assert view.rendered_generations == [7]
+    assert grid_state.cells == original_cells
+    assert grid_state.reads == [(row, col) for row in range(2) for col in range(3)]
+
+
 class RecordingGridState:
     def __init__(self):
         self._alive = False

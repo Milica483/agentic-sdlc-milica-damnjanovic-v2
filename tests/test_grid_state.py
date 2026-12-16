@@ -3,6 +3,31 @@ import pytest
 from src.grid_state import GridState
 
 
+def test_ui_be_001_1_s1_read_current_state_without_mutation_or_engine_call(
+    monkeypatch,
+):
+    # GIVEN
+    grid = GridState(rows=2, cols=2)
+    grid.set_cell(0, 1, True)
+    grid.generation = 4
+    original_cells = [row[:] for row in grid.cells]
+    original_generation = grid.generation
+
+    def fail_if_called(_cells):
+        raise AssertionError("reading state must not invoke the Simulation Engine")
+
+    monkeypatch.setattr("src.grid_state.calculate_next_generation", fail_if_called)
+
+    # WHEN
+    cells, generation = grid.get_state()
+
+    # THEN
+    assert cells == original_cells
+    assert generation == original_generation
+    assert grid.cells == original_cells
+    assert grid.generation == original_generation
+
+
 def test_grid_be_001_1_s1_accept_valid_cell_update():
     # GIVEN
     grid = GridState(rows=3, cols=3)
