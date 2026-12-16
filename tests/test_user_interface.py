@@ -1,3 +1,5 @@
+import logging
+
 from src.grid_state import GridState
 from src.user_interface import UserInterface
 from tests.fakes import RecordingView
@@ -212,6 +214,39 @@ def test_ui_story_003_s1_paused_callback_does_not_advance_simulation():
     assert grid_state.advance_called is False
     assert view.cancelled_callbacks == ["callback-1"]
     assert view.scheduled == [view.scheduled[0]]
+
+
+def test_simulation_infra_001_3_s2_log_simulation_controls_and_generation_count(
+    caplog,
+):
+    # GIVEN
+    caplog.set_level(logging.INFO)
+    grid = GridState(rows=2, cols=2)
+
+    class SchedulingView(RecordingView):
+        def after(self, _delay, _callback):
+            return "callback-1"
+
+        def after_cancel(self, _callback_id):
+            pass
+
+    view = SchedulingView()
+    interface = UserInterface(grid, view)
+
+    # WHEN
+    interface.handle_start()
+    interface.handle_pause()
+    interface.handle_next_generation()
+    interface.handle_reset()
+
+    # THEN
+    messages = [record.getMessage() for record in caplog.records]
+    assert "simulation started" in messages
+    assert "simulation paused" in messages
+    assert "simulation advanced to generation 1" in messages
+    assert "simulation reset" in messages
+    assert grid.generation == 0
+    assert interface.is_running is False
 
 
 def test_ui_story_001_s1_display_initial_dead_grid_and_zero_generation():
