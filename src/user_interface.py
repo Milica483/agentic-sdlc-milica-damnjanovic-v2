@@ -22,3 +22,8 @@ class UserInterface:
     def handle_next_generation(self):
         self.grid_state.advance()
         self.refresh()
+
+    def handle_reset(self):
+        self.grid_state.reset()
+        self.is_running = False
+        self.refresh()
