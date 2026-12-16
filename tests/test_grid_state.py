@@ -3,6 +3,26 @@ import pytest
 from src.grid_state import GridState
 
 
+def test_grid_be_002_1_s1_clear_all_state_without_engine_call(monkeypatch):
+    # GIVEN
+    grid = GridState(rows=2, cols=3)
+    grid.set_cell(0, 1, True)
+    grid.set_cell(1, 2, True)
+    grid.generation = 5
+
+    def fail_if_called(_cells):
+        raise AssertionError("reset must not invoke the Simulation Engine")
+
+    monkeypatch.setattr("src.grid_state.calculate_next_generation", fail_if_called)
+
+    # WHEN
+    grid.reset()
+
+    # THEN
+    assert grid.cells == [[False, False, False], [False, False, False]]
+    assert grid.generation == 0
+
+
 def test_ui_be_001_1_s1_read_current_state_without_mutation_or_engine_call(
     monkeypatch,
 ):
