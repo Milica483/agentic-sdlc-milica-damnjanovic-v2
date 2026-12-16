@@ -31,7 +31,10 @@ class UserInterface:
         self.scheduled_callback = self.view.after(100, self._run_automatic_step)
 
     def _run_automatic_step(self):
-        pass
+        if not self.is_running:
+            return
+        self.handle_next_generation()
+        self.scheduled_callback = self.view.after(100, self._run_automatic_step)
 
     def handle_reset(self):
         if self.scheduled_callback is not None:

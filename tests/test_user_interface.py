@@ -83,6 +83,35 @@ def test_ui_be_002_1_s1_start_schedules_one_callback_without_advancing():
     assert grid_state.advance_called is False
 
 
+def test_ui_be_002_1_s2_callback_advances_refreshes_and_reschedules():
+    # GIVEN
+    class SchedulingView(RecordingView):
+        def __init__(self):
+            super().__init__()
+            self.scheduled = []
+
+        def after(self, delay, callback):
+            self.scheduled.append((delay, callback))
+            return f"callback-{len(self.scheduled)}"
+
+    grid_state = RecordingGridState()
+    grid_state.rows = 1
+    grid_state.cols = 1
+    view = SchedulingView()
+    user_interface = UserInterface(grid_state, view)
+    user_interface.handle_start()
+
+    # WHEN
+    view.scheduled[0][1]()
+
+    # THEN
+    assert grid_state.advance_called is True
+    assert view.rendered_cells == [(0, 0, False)]
+    assert view.rendered_generations == [0]
+    assert len(view.scheduled) == 2
+    assert user_interface.scheduled_callback == "callback-2"
+
+
 def test_ui_story_001_s1_display_initial_dead_grid_and_zero_generation():
     # GIVEN
     grid_state = type(
