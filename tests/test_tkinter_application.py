@@ -129,6 +129,25 @@ def test_ui_infra_001_1_s1_render_in_single_local_application_process():
     assert application.view.generation_label.options["text"] == "Generation: 0"
 
 
+def test_grid_fe_002_1_s1_reset_control_clears_grid_and_renders_zero():
+    # GIVEN
+    grid_state = GridState(rows=2, cols=2)
+    grid_state.set_cell(0, 1, True)
+    grid_state.generation = 2
+    application = GameOfLifeApplication(
+        FakeRoot(), grid_state=grid_state, tk_module=CanvasTk
+    )
+
+    # WHEN
+    application.view.reset_button.invoke()
+
+    # THEN
+    assert grid_state.cells == [[False, False], [False, False]]
+    assert grid_state.generation == 0
+    assert application.view.cell_color(0, 1) == "white"
+    assert application.view.generation_label.options["text"] == "Generation: 0"
+
+
 def test_grid_story_001_s1_start_local_tkinter_application():
     # GIVEN
     LaunchTk.window = None
