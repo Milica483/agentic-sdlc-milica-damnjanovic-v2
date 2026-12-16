@@ -62,13 +62,13 @@ class TkinterGridView:
                 )
 
         self.generation_label = tk_module.Label(parent, text="Generation: 0")
-        self.generation_label.grid(row=1, column=0)
+        self.generation_label.grid(row=1, column=0, padx=8, pady=8)
         self.next_generation_button = tk_module.Button(
             parent, text="Next Generation", command=on_next_generation
         )
-        self.next_generation_button.grid(row=2, column=0)
+        self.next_generation_button.grid(row=1, column=1, padx=8, pady=8)
         self.reset_button = tk_module.Button(parent, text="Reset", command=on_reset)
-        self.reset_button.grid(row=3, column=0)
+        self.reset_button.grid(row=1, column=2, padx=8, pady=8)
 
     def cell_button(self, row, col):
         return _CellHandle(self, row, col)
@@ -111,8 +111,8 @@ class GameOfLifeApplication:
         )
         if hasattr(root, "geometry"):
             root.geometry(
-                f"{self.grid_state.cols * self.view._cell_size}x"
-                f"{self.grid_state.rows * self.view._cell_size + 30}"
+                f"{max(800, self.grid_state.cols * self.view._cell_size)}x"
+                f"{self.grid_state.rows * self.view._cell_size + 80}"
             )
         self.user_interface = UserInterface(self.grid_state, self.view)
         self.user_interface.initialize()

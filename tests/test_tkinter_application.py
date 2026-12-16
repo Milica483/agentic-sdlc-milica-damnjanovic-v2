@@ -22,6 +22,27 @@ def test_grid_story_002_s1_virtual_display_provides_space_below_grid():
     assert "800x700x24" in display_configuration
 
 
+def test_grid_story_002_s1_size_window_and_place_controls_horizontally_below_grid():
+    # GIVEN
+    root = GeometryRoot()
+    application = GameOfLifeApplication(
+        root, grid_state=GridState(rows=50, cols=50), tk_module=CanvasTk
+    )
+
+    # WHEN
+    controls = (
+        application.view.generation_label,
+        application.view.next_generation_button,
+        application.view.reset_button,
+    )
+
+    # THEN
+    assert root.geometry_value == "800x680"
+    assert [control.grid_options["row"] for control in controls] == [1, 1, 1]
+    assert [control.grid_options["column"] for control in controls] == [0, 1, 2]
+    assert all(control.grid_options["padx"] == 8 for control in controls)
+
+
 class FakeRoot:
     pass
 
@@ -199,7 +220,7 @@ def test_grid_story_001_s1_size_window_for_grid_and_generation_label():
     application = GameOfLifeApplication(root, grid_state=grid_state, tk_module=CanvasTk)
 
     # THEN
-    assert root.geometry_value == "600x630"
+    assert root.geometry_value == "800x680"
     assert application.view.canvas_dimensions == (600, 600)
 
 
