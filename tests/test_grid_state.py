@@ -23,6 +23,20 @@ def test_grid_be_002_1_s1_clear_all_state_without_engine_call(monkeypatch):
     assert grid.generation == 0
 
 
+def test_grid_be_002_1_s2_reset_empty_state_is_safe_and_unchanged():
+    # GIVEN
+    grid = GridState(rows=2, cols=2)
+    original_cells = [row[:] for row in grid.cells]
+    original_generation = grid.generation
+
+    # WHEN
+    grid.reset()
+
+    # THEN
+    assert grid.cells == original_cells
+    assert grid.generation == original_generation
+
+
 def test_ui_be_001_1_s1_read_current_state_without_mutation_or_engine_call(
     monkeypatch,
 ):
