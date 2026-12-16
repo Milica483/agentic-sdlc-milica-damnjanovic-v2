@@ -276,6 +276,28 @@ def test_simulation_infra_001_3_s3_log_rejected_input_and_unexpected_exception(
     assert grid.generation == 0
 
 
+def test_simulation_infra_001_3_s4_keep_diagnostics_local_and_non_sensitive(
+    caplog,
+):
+    # GIVEN
+    caplog.set_level(logging.INFO)
+    grid = GridState(rows=1, cols=1)
+    grid.set_cell(0, 0, True)
+    interface = UserInterface(grid, RecordingView())
+
+    # WHEN
+    interface.handle_next_generation()
+
+    # THEN
+    messages = [record.getMessage() for record in caplog.records]
+    assert all("[[True]]" not in message for message in messages)
+    module_logger = logging.getLogger("src.user_interface")
+    assert all(
+        not isinstance(handler, logging.FileHandler)
+        for handler in module_logger.handlers
+    )
+
+
 def test_ui_story_001_s1_display_initial_dead_grid_and_zero_generation():
     # GIVEN
     grid_state = type(
