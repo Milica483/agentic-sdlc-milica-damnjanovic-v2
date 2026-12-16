@@ -51,6 +51,31 @@ def test_grid_story_002_s1_size_window_and_place_controls_horizontally_below_gri
     assert all(control.pack_options["padx"] == 8 for control in controls)
 
 
+def test_ui_fe_002_1_s1_start_control_activates_automatic_simulation():
+    # GIVEN
+    class SchedulingRoot(GeometryRoot):
+        def __init__(self):
+            self.scheduled = []
+
+        def after(self, delay, callback):
+            self.scheduled.append((delay, callback))
+            return "callback-1"
+
+    root = SchedulingRoot()
+    application = GameOfLifeApplication(
+        root, grid_state=GridState(rows=1, cols=1), tk_module=CanvasTk
+    )
+
+    # WHEN
+    application.view.start_button.invoke()
+
+    # THEN
+    assert application.view.start_button.options["text"] == "Start"
+    assert application.user_interface.is_running is True
+    assert application.user_interface.scheduled_callback == "callback-1"
+    assert len(root.scheduled) == 1
+
+
 class FakeRoot:
     pass
 

@@ -27,6 +27,7 @@ class TkinterGridView:
         cell_size=12,
         on_next_generation=None,
         on_reset=None,
+        on_start=None,
     ):
         if tk_module is None:
             import tkinter as tk
@@ -75,6 +76,10 @@ class TkinterGridView:
             self.control_bar, text="Reset", command=on_reset
         )
         self.reset_button.pack(side="left", padx=8)
+        self.start_button = tk_module.Button(
+            self.control_bar, text="Start", command=on_start
+        )
+        self.start_button.pack(side="left", padx=8)
 
     def cell_button(self, row, col):
         return _CellHandle(self, row, col)
@@ -96,6 +101,9 @@ class TkinterGridView:
     def after_cancel(self, callback_id):
         self._parent.after_cancel(callback_id)
 
+    def after(self, delay, callback):
+        return self._parent.after(delay, callback)
+
     def _handle_canvas_click(self, event):
         col = int(event.x // self._cell_size)
         row = int(event.y // self._cell_size)
@@ -114,6 +122,7 @@ class GameOfLifeApplication:
             tk_module=tk_module,
             on_next_generation=self._handle_next_generation,
             on_reset=self._handle_reset,
+            on_start=self._handle_start,
         )
         if hasattr(root, "geometry"):
             root.geometry(
@@ -131,6 +140,9 @@ class GameOfLifeApplication:
 
     def _handle_reset(self):
         self.user_interface.handle_reset()
+
+    def _handle_start(self):
+        self.user_interface.handle_start()
 
 
 def main(tk_module=None):

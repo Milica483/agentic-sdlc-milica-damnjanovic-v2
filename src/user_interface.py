@@ -24,6 +24,18 @@ class UserInterface:
         self.grid_state.advance()
         self.refresh()
 
+    def handle_start(self):
+        if self.is_running:
+            return
+        self.is_running = True
+        self.scheduled_callback = self.view.after(100, self._run_automatic_step)
+
+    def _run_automatic_step(self):
+        if not self.is_running:
+            return
+        self.handle_next_generation()
+        self.scheduled_callback = self.view.after(100, self._run_automatic_step)
+
     def handle_reset(self):
         if self.scheduled_callback is not None:
             self.view.after_cancel(self.scheduled_callback)
