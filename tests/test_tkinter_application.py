@@ -15,7 +15,7 @@ def test_grid_story_002_s1_virtual_display_provides_space_below_grid():
 
     # WHEN
     display_configuration = next(
-        line for line in start_local.splitlines() if "Xvfb" in line
+        line for line in start_local.splitlines() if line.startswith("Xvfb")
     )
 
     # THEN
