@@ -1,8 +1,25 @@
 import runpy
 import sys
+from pathlib import Path
 
 from src.grid_state import GridState
 from src.tkinter_application import GameOfLifeApplication, TkinterGridView, main
+
+
+def test_grid_story_002_s1_virtual_display_provides_space_below_grid():
+    # GIVEN
+    start_local_path = Path("/usr/local/bin/start-local.sh")
+    if not start_local_path.exists():
+        start_local_path = Path("scripts/start-local.sh")
+    start_local = start_local_path.read_text()
+
+    # WHEN
+    display_configuration = next(
+        line for line in start_local.splitlines() if "Xvfb" in line
+    )
+
+    # THEN
+    assert "800x700x24" in display_configuration
 
 
 class FakeRoot:

@@ -17,7 +17,7 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-Xvfb "${DISPLAY}" -screen 0 800x630x24 -ac +extension GLX +render -noreset &
+Xvfb "${DISPLAY}" -screen 0 800x700x24 -ac +extension GLX +render -noreset &
 XVFB_PID=$!
 
 x11vnc \
