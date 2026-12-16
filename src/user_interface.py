@@ -36,6 +36,12 @@ class UserInterface:
         self.handle_next_generation()
         self.scheduled_callback = self.view.after(100, self._run_automatic_step)
 
+    def handle_pause(self):
+        if self.scheduled_callback is not None:
+            self.view.after_cancel(self.scheduled_callback)
+            self.scheduled_callback = None
+        self.is_running = False
+
     def handle_reset(self):
         if self.scheduled_callback is not None:
             self.view.after_cancel(self.scheduled_callback)
