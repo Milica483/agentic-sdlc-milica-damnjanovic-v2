@@ -249,6 +249,33 @@ def test_simulation_infra_001_3_s2_log_simulation_controls_and_generation_count(
     assert interface.is_running is False
 
 
+def test_simulation_infra_001_3_s3_log_rejected_input_and_unexpected_exception(
+    caplog,
+):
+    # GIVEN
+    caplog.set_level(logging.INFO)
+    grid = GridState(rows=2, cols=2)
+    grid.set_cell(0, 0, True)
+    view = RecordingView()
+    interface = UserInterface(grid, view)
+
+    def fail_to_advance():
+        raise RuntimeError("engine failure")
+
+    grid.advance = fail_to_advance
+
+    # WHEN
+    interface.handle_cell_selection(9, 9)
+    interface.handle_next_generation()
+
+    # THEN
+    messages = [record.getMessage() for record in caplog.records]
+    assert any("rejected user input" in message for message in messages)
+    assert any("unexpected exception" in message for message in messages)
+    assert grid.cells == [[True, False], [False, False]]
+    assert grid.generation == 0
+
+
 def test_ui_story_001_s1_display_initial_dead_grid_and_zero_generation():
     # GIVEN
     grid_state = type(

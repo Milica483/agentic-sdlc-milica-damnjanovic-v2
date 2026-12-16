@@ -20,13 +20,20 @@ class UserInterface:
         self.view.render_generation(self.grid_state.generation)
 
     def handle_cell_selection(self, row, col):
-        current_state = self.grid_state.is_alive(row, col)
-        self.grid_state.set_cell(row, col, not current_state)
-        self.view.render_cell(row, col, self.grid_state.is_alive(row, col))
-        self.view.render_generation(self.grid_state.generation)
+        try:
+            current_state = self.grid_state.is_alive(row, col)
+            self.grid_state.set_cell(row, col, not current_state)
+            self.view.render_cell(row, col, self.grid_state.is_alive(row, col))
+            self.view.render_generation(self.grid_state.generation)
+        except (IndexError, TypeError, ValueError) as error:
+            logger.warning("rejected user input: %s", error)
 
     def handle_next_generation(self):
-        self.grid_state.advance()
+        try:
+            self.grid_state.advance()
+        except Exception:
+            logger.exception("unexpected exception while advancing simulation")
+            return
         logger.info("simulation advanced to generation %s", self.grid_state.generation)
         self.refresh()
 
