@@ -1,5 +1,60 @@
+from src.grid_state import GridState
 from src.user_interface import UserInterface
 from tests.fakes import RecordingView
+
+
+def test_grid_story_002_s1_reset_configured_grid_to_empty_paused_state():
+    # GIVEN
+    grid_state = GridState(rows=2, cols=2)
+    grid_state.set_cell(0, 1, True)
+    grid_state.set_cell(1, 0, True)
+    grid_state.generation = 3
+    view = RecordingView()
+    user_interface = UserInterface(grid_state, view)
+
+    # WHEN
+    user_interface.handle_reset()
+
+    # THEN
+    assert grid_state.cells == [[False, False], [False, False]]
+    assert grid_state.generation == 0
+    assert user_interface.is_running is False
+    assert view.rendered_cells == [
+        (0, 0, False),
+        (0, 1, False),
+        (1, 0, False),
+        (1, 1, False),
+    ]
+    assert view.rendered_generations == [0]
+
+
+def test_grid_story_002_s2_reset_active_simulation_cancels_callback_and_stays_paused():
+    # GIVEN
+    class SchedulingView(RecordingView):
+        def __init__(self):
+            super().__init__()
+            self.cancelled_callbacks = []
+
+        def after_cancel(self, callback_id):
+            self.cancelled_callbacks.append(callback_id)
+
+    grid_state = GridState(rows=2, cols=2)
+    grid_state.set_cell(0, 1, True)
+    grid_state.generation = 2
+    view = SchedulingView()
+    user_interface = UserInterface(grid_state, view)
+    user_interface.is_running = True
+    user_interface.scheduled_callback = "callback-1"
+
+    # WHEN
+    user_interface.handle_reset()
+
+    # THEN
+    assert view.cancelled_callbacks == ["callback-1"]
+    assert user_interface.scheduled_callback is None
+    assert user_interface.is_running is False
+    assert grid_state.cells == [[False, False], [False, False]]
+    assert grid_state.generation == 0
 
 
 def test_ui_story_001_s1_display_initial_dead_grid_and_zero_generation():

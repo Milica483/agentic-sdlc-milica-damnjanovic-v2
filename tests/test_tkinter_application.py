@@ -1,8 +1,54 @@
 import runpy
 import sys
+from pathlib import Path
 
 from src.grid_state import GridState
 from src.tkinter_application import GameOfLifeApplication, TkinterGridView, main
+
+
+def test_grid_story_002_s1_virtual_display_provides_space_below_grid():
+    # GIVEN
+    start_local_path = Path("/usr/local/bin/start-local.sh")
+    if not start_local_path.exists():
+        start_local_path = Path("scripts/start-local.sh")
+    start_local = start_local_path.read_text()
+
+    # WHEN
+    display_configuration = next(
+        line for line in start_local.splitlines() if line.startswith("Xvfb")
+    )
+
+    # THEN
+    assert "800x700x24" in display_configuration
+
+
+def test_grid_story_002_s1_size_window_and_place_controls_horizontally_below_grid():
+    # GIVEN
+    root = GeometryRoot()
+    application = GameOfLifeApplication(
+        root, grid_state=GridState(rows=50, cols=50), tk_module=CanvasTk
+    )
+
+    # WHEN
+    controls = (
+        application.view.generation_label,
+        application.view.next_generation_button,
+        application.view.reset_button,
+    )
+
+    # THEN
+    assert root.geometry_value == "800x680"
+    assert application.view.control_bar.grid_options == {
+        "row": 1,
+        "column": 0,
+        "sticky": "",
+    }
+    assert [control.pack_options["side"] for control in controls] == [
+        "left",
+        "left",
+        "left",
+    ]
+    assert all(control.pack_options["padx"] == 8 for control in controls)
 
 
 class FakeRoot:
@@ -21,6 +67,9 @@ class FakeButton:
     def grid(self, **options):
         self.grid_options = options
 
+    def pack(self, **options):
+        self.pack_options = options
+
     def configure(self, **options):
         self.options.update(options)
 
@@ -35,6 +84,9 @@ class FakeLabel:
     def grid(self, **options):
         self.grid_options = options
 
+    def pack(self, **options):
+        self.pack_options = options
+
     def configure(self, **options):
         self.options.update(options)
 
@@ -42,6 +94,13 @@ class FakeLabel:
 class FakeTk:
     Button = FakeButton
     Label = FakeLabel
+
+    class Frame:
+        def __init__(self, parent, **options):
+            self.options = options
+
+        def grid(self, **options):
+            self.grid_options = options
 
 
 class FakeCanvas:
@@ -81,6 +140,7 @@ class CanvasTk:
     Canvas = CountingCanvas
     Button = FakeButton
     Label = FakeLabel
+    Frame = FakeTk.Frame
 
 
 class FakeWindow(FakeRoot):
@@ -129,6 +189,25 @@ def test_ui_infra_001_1_s1_render_in_single_local_application_process():
     assert application.view.generation_label.options["text"] == "Generation: 0"
 
 
+def test_grid_fe_002_1_s1_reset_control_clears_grid_and_renders_zero():
+    # GIVEN
+    grid_state = GridState(rows=2, cols=2)
+    grid_state.set_cell(0, 1, True)
+    grid_state.generation = 2
+    application = GameOfLifeApplication(
+        FakeRoot(), grid_state=grid_state, tk_module=CanvasTk
+    )
+
+    # WHEN
+    application.view.reset_button.invoke()
+
+    # THEN
+    assert grid_state.cells == [[False, False], [False, False]]
+    assert grid_state.generation == 0
+    assert application.view.cell_color(0, 1) == "white"
+    assert application.view.generation_label.options["text"] == "Generation: 0"
+
+
 def test_grid_story_001_s1_start_local_tkinter_application():
     # GIVEN
     LaunchTk.window = None
@@ -163,7 +242,7 @@ def test_grid_story_001_s1_size_window_for_grid_and_generation_label():
     application = GameOfLifeApplication(root, grid_state=grid_state, tk_module=CanvasTk)
 
     # THEN
-    assert root.geometry_value == "600x630"
+    assert root.geometry_value == "800x680"
     assert application.view.canvas_dimensions == (600, 600)
 
 

@@ -3,6 +3,7 @@ class UserInterface:
         self.grid_state = grid_state
         self.view = view
         self.is_running = False
+        self.scheduled_callback = None
 
     def initialize(self):
         self.refresh()
@@ -21,4 +22,12 @@ class UserInterface:
 
     def handle_next_generation(self):
         self.grid_state.advance()
+        self.refresh()
+
+    def handle_reset(self):
+        if self.scheduled_callback is not None:
+            self.view.after_cancel(self.scheduled_callback)
+            self.scheduled_callback = None
+        self.grid_state.reset()
+        self.is_running = False
         self.refresh()

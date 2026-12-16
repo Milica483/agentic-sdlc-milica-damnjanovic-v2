@@ -34,3 +34,7 @@ class GridState:
     def advance(self):
         self.cells = calculate_next_generation(self.cells)
         self.generation += 1
+
+    def reset(self):
+        self.cells = [[False for _ in range(self._cols)] for _ in range(self._rows)]
+        self.generation = 0

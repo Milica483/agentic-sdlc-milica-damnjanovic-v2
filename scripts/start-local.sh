@@ -17,8 +17,21 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-Xvfb "${DISPLAY}" -screen 0 800x630x24 -ac +extension GLX +render -noreset &
+wait_for_xvfb() {
+    for _ in {1..50}; do
+        if python -c 'import tkinter as tk; root = tk.Tk(); root.destroy()' \
+            >/dev/null 2>&1; then
+            return 0
+        fi
+        sleep 0.1
+    done
+    echo "Xvfb did not become ready on ${DISPLAY}" >&2
+    return 1
+}
+
+Xvfb "${DISPLAY}" -screen 0 800x700x24 -ac +extension GLX +render -noreset &
 XVFB_PID=$!
+wait_for_xvfb
 
 x11vnc \
     -display "${DISPLAY}" \
