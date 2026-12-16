@@ -5,10 +5,10 @@
 **Priority:** Supporting
 
 **Architecture References:**
-- [Chapter 1.2 — Requirements Overview](../../architecture/01-introduction-and-goals.md#12-requirements-overview)
-- [Chapter 4.3 — User Interaction Strategy](../../architecture/04-solution-strategy.md#43-user-interaction-strategy)
-- [Chapter 5.3 — Components](../../architecture/05-building-block-view.md#53-level-3-components)
-- [Chapter 6.1 — Runtime Interaction Model](../../architecture/06-runtime-view.md#61-runtime-interaction-model)
+- [Chapter 1.2 — Requirements Overview](../architecture/01-introduction-and-goals.md#12-requirements-overview)
+- [Chapter 4.3 — User Interaction Strategy](../architecture/04-solution-strategy.md#43-user-interaction-strategy)
+- [Chapter 5.3 — Components](../architecture/05-building-block-view.md#53-level-3-components)
+- [Chapter 6.1 — Runtime Interaction Model](../architecture/06-runtime-view.md#61-runtime-interaction-model)
 
 **AS A** user
 **I WANT** to see the current grid and generation count
@@ -37,9 +37,9 @@
 **Parent:** UI-STORY-001
 
 **Architecture References:**
-- [Chapter 4.3 — User Interaction Strategy](../../architecture/04-solution-strategy.md#43-user-interaction-strategy)
-- [Chapter 5.4 — Component Interfaces and Dependencies](../../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
-- [Chapter 6.1 — Runtime Interaction Model](../../architecture/06-runtime-view.md#61-runtime-interaction-model)
+- [Chapter 4.3 — User Interaction Strategy](../architecture/04-solution-strategy.md#43-user-interaction-strategy)
+- [Chapter 5.4 — Component Interfaces and Dependencies](../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
+- [Chapter 6.1 — Runtime Interaction Model](../architecture/06-runtime-view.md#61-runtime-interaction-model)
 
 **AS A** user
 **I WANT** the UI to render the state supplied by Grid State
@@ -67,9 +67,9 @@
 **Parent:** UI-STORY-001
 
 **Architecture References:**
-- [Chapter 5.3 — Components](../../architecture/05-building-block-view.md#53-level-3-components)
-- [Chapter 5.4 — Component Interfaces and Dependencies](../../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
-- [Chapter 8.2 — State Ownership and Consistency](../../architecture/08-cross-cutting-concepts.md#82-state-ownership-and-consistency)
+- [Chapter 5.3 — Components](../architecture/05-building-block-view.md#53-level-3-components)
+- [Chapter 5.4 — Component Interfaces and Dependencies](../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
+- [Chapter 8.2 — State Ownership and Consistency](../architecture/08-cross-cutting-concepts.md#82-state-ownership-and-consistency)
 
 **AS A** developer
 **I WANT** the UI to read the current grid and generation count from Grid State
@@ -97,10 +97,10 @@
 **Parent:** UI-STORY-001
 
 **Architecture References:**
-- [Chapter 7.1 — Deployment Overview](../../architecture/07-deployment-view.md#71-deployment-overview)
-- [Chapter 7.2 — Deployment Nodes](../../architecture/07-deployment-view.md#72-deployment-nodes)
-- [Chapter 7.3 — Runtime and Scheduling](../../architecture/07-deployment-view.md#73-runtime-and-scheduling)
-- [Chapter 9 — ADR-005](../../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
+- [Chapter 7.1 — Deployment Overview](../architecture/07-deployment-view.md#71-deployment-overview)
+- [Chapter 7.2 — Deployment Nodes](../architecture/07-deployment-view.md#72-deployment-nodes)
+- [Chapter 7.3 — Runtime and Scheduling](../architecture/07-deployment-view.md#73-runtime-and-scheduling)
+- [Chapter 9 — ADR-005](../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
 
 The local Python 3.12 and Tkinter runtime requirements are already covered by
 the preserved shared infrastructure story
@@ -134,10 +134,10 @@ introduced.
 **Priority:** Supporting
 
 **Architecture References:**
-- [Chapter 4.4 — Automatic Simulation Strategy](../../architecture/04-solution-strategy.md#44-automatic-simulation-strategy)
-- [Chapter 5.4 — Component Interfaces and Dependencies](../../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
-- [Chapter 6.4 — Automatic Simulation](../../architecture/06-runtime-view.md#64-automatic-simulation)
-- [Chapter 7.3 — Runtime and Scheduling](../../architecture/07-deployment-view.md#73-runtime-and-scheduling)
+- [Chapter 4.4 — Automatic Simulation Strategy](../architecture/04-solution-strategy.md#44-automatic-simulation-strategy)
+- [Chapter 5.4 — Component Interfaces and Dependencies](../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
+- [Chapter 6.4 — Automatic Simulation](../architecture/06-runtime-view.md#64-automatic-simulation)
+- [Chapter 7.3 — Runtime and Scheduling](../architecture/07-deployment-view.md#73-runtime-and-scheduling)
 
 **AS A** user
 **I WANT** to start automatic simulation
@@ -185,8 +185,8 @@ introduced.
 **Parent:** UI-STORY-002
 
 **Architecture References:**
-- [Chapter 4.4 — Automatic Simulation Strategy](../../architecture/04-solution-strategy.md#44-automatic-simulation-strategy)
-- [Chapter 6.4 — Automatic Simulation](../../architecture/06-runtime-view.md#64-automatic-simulation)
+- [Chapter 4.4 — Automatic Simulation Strategy](../architecture/04-solution-strategy.md#44-automatic-simulation-strategy)
+- [Chapter 6.4 — Automatic Simulation](../architecture/06-runtime-view.md#64-automatic-simulation)
 
 **AS A** user
 **I WANT** a Start control for automatic simulation
@@ -214,9 +214,9 @@ introduced.
 **Parent:** UI-STORY-002
 
 **Architecture References:**
-- [Chapter 5.4 — Component Interfaces and Dependencies](../../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
-- [Chapter 6.4 — Automatic Simulation](../../architecture/06-runtime-view.md#64-automatic-simulation)
-- [Chapter 8.5 — Scheduling and Lifecycle](../../architecture/08-cross-cutting-concepts.md#85-scheduling-and-lifecycle)
+- [Chapter 5.4 — Component Interfaces and Dependencies](../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
+- [Chapter 6.4 — Automatic Simulation](../architecture/06-runtime-view.md#64-automatic-simulation)
+- [Chapter 8.5 — Scheduling and Lifecycle](../architecture/08-cross-cutting-concepts.md#85-scheduling-and-lifecycle)
 
 **AS A** developer
 **I WANT** the UI to own automatic scheduling and delegate each step
@@ -261,10 +261,10 @@ introduced.
 **Parent:** UI-STORY-002
 
 **Architecture References:**
-- [Chapter 7.1 — Deployment Overview](../../architecture/07-deployment-view.md#71-deployment-overview)
-- [Chapter 7.3 — Runtime and Scheduling](../../architecture/07-deployment-view.md#73-runtime-and-scheduling)
-- [Chapter 9 — ADR-003](../../architecture/09-architecture-decisions.md#adr-003-use-tkinter-scheduling-without-additional-concurrency)
-- [Chapter 9 — ADR-005](../../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
+- [Chapter 7.1 — Deployment Overview](../architecture/07-deployment-view.md#71-deployment-overview)
+- [Chapter 7.3 — Runtime and Scheduling](../architecture/07-deployment-view.md#73-runtime-and-scheduling)
+- [Chapter 9 — ADR-003](../architecture/09-architecture-decisions.md#adr-003-use-tkinter-scheduling-without-additional-concurrency)
+- [Chapter 9 — ADR-005](../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
 
 The existing shared Python/Tkinter runtime coverage in
 [`SIMULATION-INFRA-001.1`](simulation.md#simulation-infra-0011-execution-environment)
@@ -293,10 +293,10 @@ are introduced.
 **Priority:** Supporting
 
 **Architecture References:**
-- [Chapter 2.2 — Functional Constraints](../../architecture/02-constraints.md#22-functional-constraints)
-- [Chapter 4.4 — Automatic Simulation Strategy](../../architecture/04-solution-strategy.md#44-automatic-simulation-strategy)
-- [Chapter 6.4 — Automatic Simulation](../../architecture/06-runtime-view.md#64-automatic-simulation)
-- [Chapter 8.5 — Scheduling and Lifecycle](../../architecture/08-cross-cutting-concepts.md#85-scheduling-and-lifecycle)
+- [Chapter 2.2 — Functional Constraints](../architecture/02-constraints.md#22-functional-constraints)
+- [Chapter 4.4 — Automatic Simulation Strategy](../architecture/04-solution-strategy.md#44-automatic-simulation-strategy)
+- [Chapter 6.4 — Automatic Simulation](../architecture/06-runtime-view.md#64-automatic-simulation)
+- [Chapter 8.5 — Scheduling and Lifecycle](../architecture/08-cross-cutting-concepts.md#85-scheduling-and-lifecycle)
 
 **AS A** user
 **I WANT** to pause automatic simulation
@@ -342,8 +342,8 @@ are introduced.
 **Parent:** UI-STORY-003
 
 **Architecture References:**
-- [Chapter 4.4 — Automatic Simulation Strategy](../../architecture/04-solution-strategy.md#44-automatic-simulation-strategy)
-- [Chapter 6.4 — Automatic Simulation](../../architecture/06-runtime-view.md#64-automatic-simulation)
+- [Chapter 4.4 — Automatic Simulation Strategy](../architecture/04-solution-strategy.md#44-automatic-simulation-strategy)
+- [Chapter 6.4 — Automatic Simulation](../architecture/06-runtime-view.md#64-automatic-simulation)
 
 **AS A** user
 **I WANT** a Pause control
@@ -371,9 +371,9 @@ are introduced.
 **Parent:** UI-STORY-003
 
 **Architecture References:**
-- [Chapter 5.4 — Component Interfaces and Dependencies](../../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
-- [Chapter 6.4 — Automatic Simulation](../../architecture/06-runtime-view.md#64-automatic-simulation)
-- [Chapter 8.5 — Scheduling and Lifecycle](../../architecture/08-cross-cutting-concepts.md#85-scheduling-and-lifecycle)
+- [Chapter 5.4 — Component Interfaces and Dependencies](../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
+- [Chapter 6.4 — Automatic Simulation](../architecture/06-runtime-view.md#64-automatic-simulation)
+- [Chapter 8.5 — Scheduling and Lifecycle](../architecture/08-cross-cutting-concepts.md#85-scheduling-and-lifecycle)
 
 **AS A** developer
 **I WANT** the UI to cancel its scheduled callback on Pause
@@ -418,9 +418,9 @@ are introduced.
 **Parent:** UI-STORY-003
 
 **Architecture References:**
-- [Chapter 7.3 — Runtime and Scheduling](../../architecture/07-deployment-view.md#73-runtime-and-scheduling)
-- [Chapter 9 — ADR-003](../../architecture/09-architecture-decisions.md#adr-003-use-tkinter-scheduling-without-additional-concurrency)
-- [Chapter 9 — ADR-005](../../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
+- [Chapter 7.3 — Runtime and Scheduling](../architecture/07-deployment-view.md#73-runtime-and-scheduling)
+- [Chapter 9 — ADR-003](../architecture/09-architecture-decisions.md#adr-003-use-tkinter-scheduling-without-additional-concurrency)
+- [Chapter 9 — ADR-005](../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
 
 The shared Tkinter scheduling runtime covered by
 [`SIMULATION-INFRA-001.1`](simulation.md#simulation-infra-0011-execution-environment)

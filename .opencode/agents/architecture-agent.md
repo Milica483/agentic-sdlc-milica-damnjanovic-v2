@@ -43,11 +43,11 @@ Work chapter by chapter through the arc42 template. After generating each chapte
 ## Output Format
 
 Each chapter goes in a separate file:
-- `architecture/01-introduction-and-goals.md`
-- `architecture/02-constraints.md`
+- `docs/architecture/01-introduction-and-goals.md`
+- `docs/architecture/02-constraints.md`
 - etc.
 
-Diagrams go in `architecture/diagrams/` as `.puml` files.
+Diagrams go in `docs/architecture/diagrams/` as `.puml` files.
 
 ## C4 PlantUML Templates
 

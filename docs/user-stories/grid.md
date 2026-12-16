@@ -5,10 +5,10 @@
 **Priority:** Core (Pareto)
 
 **Architecture References:**
-- [Chapter 4.3 — User Interaction Strategy](../../architecture/04-solution-strategy.md#43-user-interaction-strategy)
-- [Chapter 5.3 — Components](../../architecture/05-building-block-view.md#53-level-3-components)
-- [Chapter 5.4 — Component Interfaces and Dependencies](../../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
-- [Chapter 8.1 — User Interaction and Authorization](../../architecture/08-cross-cutting-concepts.md#81-user-interaction-and-authorization)
+- [Chapter 4.3 — User Interaction Strategy](../architecture/04-solution-strategy.md#43-user-interaction-strategy)
+- [Chapter 5.3 — Components](../architecture/05-building-block-view.md#53-level-3-components)
+- [Chapter 5.4 — Component Interfaces and Dependencies](../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
+- [Chapter 8.1 — User Interaction and Authorization](../architecture/08-cross-cutting-concepts.md#81-user-interaction-and-authorization)
 
 **AS A** user
 **I WANT** to toggle cells between alive and dead while configuring the grid
@@ -53,8 +53,8 @@
 **Parent:** GRID-STORY-001
 
 **Architecture References:**
-- [Chapter 4.3 — User Interaction Strategy](../../architecture/04-solution-strategy.md#43-user-interaction-strategy)
-- [Chapter 6.2 — Configure Cells and Reset](../../architecture/06-runtime-view.md#62-configure-cells-and-reset)
+- [Chapter 4.3 — User Interaction Strategy](../architecture/04-solution-strategy.md#43-user-interaction-strategy)
+- [Chapter 6.2 — Configure Cells and Reset](../architecture/06-runtime-view.md#62-configure-cells-and-reset)
 
 **AS A** user
 **I WANT** to select a visible grid cell
@@ -83,10 +83,10 @@
 **Parent:** GRID-STORY-001
 
 **Architecture References:**
-- [Chapter 2.2 — Functional Constraints](../../architecture/02-constraints.md#22-functional-constraints)
-- [Chapter 5.3 — Components](../../architecture/05-building-block-view.md#53-level-3-components)
-- [Chapter 8.2 — State Ownership and Consistency](../../architecture/08-cross-cutting-concepts.md#82-state-ownership-and-consistency)
-- [Chapter 8.3 — Error Handling](../../architecture/08-cross-cutting-concepts.md#83-error-handling)
+- [Chapter 2.2 — Functional Constraints](../architecture/02-constraints.md#22-functional-constraints)
+- [Chapter 5.3 — Components](../architecture/05-building-block-view.md#53-level-3-components)
+- [Chapter 8.2 — State Ownership and Consistency](../architecture/08-cross-cutting-concepts.md#82-state-ownership-and-consistency)
+- [Chapter 8.3 — Error Handling](../architecture/08-cross-cutting-concepts.md#83-error-handling)
 
 **AS A** developer
 **I WANT** Grid State to own and validate cell configuration
@@ -132,10 +132,10 @@
 **Parent:** GRID-STORY-001
 
 **Architecture References:**
-- [Chapter 7.2 — Deployment Nodes](../../architecture/07-deployment-view.md#72-deployment-nodes)
-- [Chapter 7.4 — Data and Lifecycle](../../architecture/07-deployment-view.md#74-data-and-lifecycle)
-- [Chapter 9 — ADR-005](../../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
-- [Chapter 8.6 — Configuration](../../architecture/08-cross-cutting-concepts.md#86-configuration)
+- [Chapter 7.2 — Deployment Nodes](../architecture/07-deployment-view.md#72-deployment-nodes)
+- [Chapter 7.4 — Data and Lifecycle](../architecture/07-deployment-view.md#74-data-and-lifecycle)
+- [Chapter 9 — ADR-005](../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
+- [Chapter 8.6 — Configuration](../architecture/08-cross-cutting-concepts.md#86-configuration)
 
 The Python 3.12, Tkinter, pytest, and in-memory storage requirements are
 already covered by the preserved shared infrastructure stories
@@ -172,10 +172,10 @@ or storage infrastructure, Docker image, dependency, or test-runner stories.
 **Priority:** Supporting
 
 **Architecture References:**
-- [Chapter 2.2 — Functional Constraints](../../architecture/02-constraints.md#22-functional-constraints)
-- [Chapter 4.5 — Reset Strategy](../../architecture/04-solution-strategy.md#45-reset-strategy)
-- [Chapter 5.4 — Component Interfaces and Dependencies](../../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
-- [Chapter 6.2 — Configure Cells and Reset](../../architecture/06-runtime-view.md#62-configure-cells-and-reset)
+- [Chapter 2.2 — Functional Constraints](../architecture/02-constraints.md#22-functional-constraints)
+- [Chapter 4.5 — Reset Strategy](../architecture/04-solution-strategy.md#45-reset-strategy)
+- [Chapter 5.4 — Component Interfaces and Dependencies](../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
+- [Chapter 6.2 — Configure Cells and Reset](../architecture/06-runtime-view.md#62-configure-cells-and-reset)
 
 **AS A** user
 **I WANT** to reset the grid
@@ -222,9 +222,9 @@ or storage infrastructure, Docker image, dependency, or test-runner stories.
 **Parent:** GRID-STORY-002
 
 **Architecture References:**
-- [Chapter 4.5 — Reset Strategy](../../architecture/04-solution-strategy.md#45-reset-strategy)
-- [Chapter 6.2 — Configure Cells and Reset](../../architecture/06-runtime-view.md#62-configure-cells-and-reset)
-- [Chapter 6.4 — Automatic Simulation](../../architecture/06-runtime-view.md#64-automatic-simulation)
+- [Chapter 4.5 — Reset Strategy](../architecture/04-solution-strategy.md#45-reset-strategy)
+- [Chapter 6.2 — Configure Cells and Reset](../architecture/06-runtime-view.md#62-configure-cells-and-reset)
+- [Chapter 6.4 — Automatic Simulation](../architecture/06-runtime-view.md#64-automatic-simulation)
 
 **AS A** user
 **I WANT** a Reset control
@@ -252,10 +252,10 @@ or storage infrastructure, Docker image, dependency, or test-runner stories.
 **Parent:** GRID-STORY-002
 
 **Architecture References:**
-- [Chapter 2.2 — Functional Constraints](../../architecture/02-constraints.md#22-functional-constraints)
-- [Chapter 5.3 — Components](../../architecture/05-building-block-view.md#53-level-3-components)
-- [Chapter 6.1 — Runtime Interaction Model](../../architecture/06-runtime-view.md#61-runtime-interaction-model)
-- [Chapter 8.3 — Error Handling](../../architecture/08-cross-cutting-concepts.md#83-error-handling)
+- [Chapter 2.2 — Functional Constraints](../architecture/02-constraints.md#22-functional-constraints)
+- [Chapter 5.3 — Components](../architecture/05-building-block-view.md#53-level-3-components)
+- [Chapter 6.1 — Runtime Interaction Model](../architecture/06-runtime-view.md#61-runtime-interaction-model)
+- [Chapter 8.3 — Error Handling](../architecture/08-cross-cutting-concepts.md#83-error-handling)
 
 **AS A** developer
 **I WANT** Grid State to clear its grid and reset its count
@@ -300,9 +300,9 @@ or storage infrastructure, Docker image, dependency, or test-runner stories.
 **Parent:** GRID-STORY-002
 
 **Architecture References:**
-- [Chapter 7.4 — Data and Lifecycle](../../architecture/07-deployment-view.md#74-data-and-lifecycle)
-- [Chapter 8.6 — Configuration](../../architecture/08-cross-cutting-concepts.md#86-configuration)
-- [Chapter 9 — ADR-005](../../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
+- [Chapter 7.4 — Data and Lifecycle](../architecture/07-deployment-view.md#74-data-and-lifecycle)
+- [Chapter 8.6 — Configuration](../architecture/08-cross-cutting-concepts.md#86-configuration)
+- [Chapter 9 — ADR-005](../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
 
 The existing
 [`SIMULATION-INFRA-001.2`](simulation.md#simulation-infra-0012-in-memory-grid-storage)

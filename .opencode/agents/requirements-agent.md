@@ -25,7 +25,7 @@ You read architecture documents and produce testable user stories with full deco
 
 ## Workflow
 
-1. Read the architecture document(s) in `architecture/`
+1. Read the architecture document(s) in `docs/architecture/`
 2. Extract domains (bounded contexts) and components
 3. Generate a prioritized story list with Pareto analysis (20% core = 80% value)
 4. For each story, generate a complete bundle: Original + FE + BE + INFRA

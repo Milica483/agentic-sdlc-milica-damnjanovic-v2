@@ -19,9 +19,9 @@ and IDs are preserved.
 ## DDD Analysis
 
 **Architecture References:**
-- [Chapter 5.3 — Components](../../architecture/05-building-block-view.md#53-level-3-components)
-- [Chapter 5.4 — Component Interfaces and Dependencies](../../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
-- [Chapter 8.2 — State Ownership and Consistency](../../architecture/08-cross-cutting-concepts.md#82-state-ownership-and-consistency)
+- [Chapter 5.3 — Components](../architecture/05-building-block-view.md#53-level-3-components)
+- [Chapter 5.4 — Component Interfaces and Dependencies](../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
+- [Chapter 8.2 — State Ownership and Consistency](../architecture/08-cross-cutting-concepts.md#82-state-ownership-and-consistency)
 
 The domain model remains intentionally small and follows the architecture's
 three-component design:
@@ -83,9 +83,9 @@ describe the existing configuration and do not introduce a separate runtime.
 **SO THAT** I can create the initial pattern I want to explore.
 
 **Architecture References:**
-- [Chapter 4.3 — User Interaction Strategy](../../architecture/04-solution-strategy.md#43-user-interaction-strategy)
-- [Chapter 5.3 — Components](../../architecture/05-building-block-view.md#53-level-3-components)
-- [Chapter 8.1 — User Interaction and Authorization](../../architecture/08-cross-cutting-concepts.md#81-user-interaction-and-authorization)
+- [Chapter 4.3 — User Interaction Strategy](../architecture/04-solution-strategy.md#43-user-interaction-strategy)
+- [Chapter 5.3 — Components](../architecture/05-building-block-view.md#53-level-3-components)
+- [Chapter 8.1 — User Interaction and Authorization](../architecture/08-cross-cutting-concepts.md#81-user-interaction-and-authorization)
 
 ### SIMULATION-STORY-001: Advance one generation
 
@@ -94,9 +94,9 @@ describe the existing configuration and do not introduce a separate runtime.
 **SO THAT** I can observe how the cells evolve.
 
 **Architecture References:**
-- [Chapter 4.2 — Core Simulation Strategy](../../architecture/04-solution-strategy.md#42-core-simulation-strategy)
-- [Chapter 6.3 — Manual Generation Advancement](../../architecture/06-runtime-view.md#63-manual-generation-advancement)
-- [Chapter 10.2 — Quality Scenarios](../../architecture/10-quality-requirements.md#102-quality-scenarios)
+- [Chapter 4.2 — Core Simulation Strategy](../architecture/04-solution-strategy.md#42-core-simulation-strategy)
+- [Chapter 6.3 — Manual Generation Advancement](../architecture/06-runtime-view.md#63-manual-generation-advancement)
+- [Chapter 10.2 — Quality Scenarios](../architecture/10-quality-requirements.md#102-quality-scenarios)
 
 The complete existing bundle is preserved in
 [`simulation.md`](simulation.md).
@@ -108,9 +108,9 @@ The complete existing bundle is preserved in
 **SO THAT** I can understand the simulation's current state.
 
 **Architecture References:**
-- [Chapter 1.2 — Requirements Overview](../../architecture/01-introduction-and-goals.md#12-requirements-overview)
-- [Chapter 4.3 — User Interaction Strategy](../../architecture/04-solution-strategy.md#43-user-interaction-strategy)
-- [Chapter 6.1 — Runtime Interaction Model](../../architecture/06-runtime-view.md#61-runtime-interaction-model)
+- [Chapter 1.2 — Requirements Overview](../architecture/01-introduction-and-goals.md#12-requirements-overview)
+- [Chapter 4.3 — User Interaction Strategy](../architecture/04-solution-strategy.md#43-user-interaction-strategy)
+- [Chapter 6.1 — Runtime Interaction Model](../architecture/06-runtime-view.md#61-runtime-interaction-model)
 
 ### GRID-STORY-002: Reset the grid
 
@@ -119,9 +119,9 @@ The complete existing bundle is preserved in
 **SO THAT** I can return to an empty, paused simulation with a zero generation count.
 
 **Architecture References:**
-- [Chapter 2.2 — Functional Constraints](../../architecture/02-constraints.md#22-functional-constraints)
-- [Chapter 4.5 — Reset Strategy](../../architecture/04-solution-strategy.md#45-reset-strategy)
-- [Chapter 6.2 — Configure Cells and Reset](../../architecture/06-runtime-view.md#62-configure-cells-and-reset)
+- [Chapter 2.2 — Functional Constraints](../architecture/02-constraints.md#22-functional-constraints)
+- [Chapter 4.5 — Reset Strategy](../architecture/04-solution-strategy.md#45-reset-strategy)
+- [Chapter 6.2 — Configure Cells and Reset](../architecture/06-runtime-view.md#62-configure-cells-and-reset)
 
 ### UI-STORY-002: Start automatic simulation
 
@@ -130,9 +130,9 @@ The complete existing bundle is preserved in
 **SO THAT** generations advance repeatedly without requiring a manual action for each one.
 
 **Architecture References:**
-- [Chapter 4.4 — Automatic Simulation Strategy](../../architecture/04-solution-strategy.md#44-automatic-simulation-strategy)
-- [Chapter 5.4 — Component Interfaces and Dependencies](../../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
-- [Chapter 6.4 — Automatic Simulation](../../architecture/06-runtime-view.md#64-automatic-simulation)
+- [Chapter 4.4 — Automatic Simulation Strategy](../architecture/04-solution-strategy.md#44-automatic-simulation-strategy)
+- [Chapter 5.4 — Component Interfaces and Dependencies](../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
+- [Chapter 6.4 — Automatic Simulation](../architecture/06-runtime-view.md#64-automatic-simulation)
 
 ### UI-STORY-003: Pause automatic simulation
 
@@ -141,9 +141,9 @@ The complete existing bundle is preserved in
 **SO THAT** I can stop scheduled advancement while keeping the current state available for observation or manual advancement.
 
 **Architecture References:**
-- [Chapter 2.2 — Functional Constraints](../../architecture/02-constraints.md#22-functional-constraints)
-- [Chapter 4.4 — Automatic Simulation Strategy](../../architecture/04-solution-strategy.md#44-automatic-simulation-strategy)
-- [Chapter 6.4 — Automatic Simulation](../../architecture/06-runtime-view.md#64-automatic-simulation)
+- [Chapter 2.2 — Functional Constraints](../architecture/02-constraints.md#22-functional-constraints)
+- [Chapter 4.4 — Automatic Simulation Strategy](../architecture/04-solution-strategy.md#44-automatic-simulation-strategy)
+- [Chapter 6.4 — Automatic Simulation](../architecture/06-runtime-view.md#64-automatic-simulation)
 
 ### Existing Manual Bundle
 

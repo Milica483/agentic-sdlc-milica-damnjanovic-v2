@@ -25,7 +25,7 @@ to install the required tools.
 To generate and validate all architecture diagrams manually:
 
 ```bash
-java -jar "$HOME/.local/share/plantuml/plantuml.jar" -tsvg architecture/diagrams/*.puml
+java -jar "$HOME/.local/share/plantuml/plantuml.jar" -tsvg docs/architecture/diagrams/*.puml
 ```
 
 The pre-commit hook automatically generates and validates SVG

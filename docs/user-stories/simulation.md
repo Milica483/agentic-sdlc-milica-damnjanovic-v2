@@ -5,9 +5,9 @@
 **Priority:** Core (Pareto)
 
 **Architecture References:**
-- [Chapter 4.2 — Core Simulation Strategy](../../architecture/04-solution-strategy.md#42-core-simulation-strategy)
-- [Chapter 6.3 — Manual Generation Advancement](../../architecture/06-runtime-view.md#63-manual-generation-advancement)
-- [Chapter 10.2 — Quality Scenarios](../../architecture/10-quality-requirements.md#102-quality-scenarios)
+- [Chapter 4.2 — Core Simulation Strategy](../architecture/04-solution-strategy.md#42-core-simulation-strategy)
+- [Chapter 6.3 — Manual Generation Advancement](../architecture/06-runtime-view.md#63-manual-generation-advancement)
+- [Chapter 10.2 — Quality Scenarios](../architecture/10-quality-requirements.md#102-quality-scenarios)
 
 **AS A** user
 **I WANT** to advance the simulation by one generation
@@ -40,9 +40,9 @@
 **Parent:** SIMULATION-STORY-001
 
 **Architecture References:**
-- [Chapter 4.3 — User Interaction Strategy](../../architecture/04-solution-strategy.md#43-user-interaction-strategy)
-- [Chapter 5.3 — Components](../../architecture/05-building-block-view.md#53-level-3-components)
-- [Chapter 6.3 — Manual Generation Advancement](../../architecture/06-runtime-view.md#63-manual-generation-advancement)
+- [Chapter 4.3 — User Interaction Strategy](../architecture/04-solution-strategy.md#43-user-interaction-strategy)
+- [Chapter 5.3 — Components](../architecture/05-building-block-view.md#53-level-3-components)
+- [Chapter 6.3 — Manual Generation Advancement](../architecture/06-runtime-view.md#63-manual-generation-advancement)
 
 **AS A** user
 **I WANT** a Next Generation button
@@ -71,8 +71,8 @@
 **Parent:** SIMULATION-STORY-001
 
 **Architecture References:**
-- [Chapter 4.2 — Core Simulation Strategy](../../architecture/04-solution-strategy.md#42-core-simulation-strategy)
-- [Chapter 9 — ADR-004](../../architecture/09-architecture-decisions.md#adr-004-use-a-fixed-size-non-wrapping-grid)
+- [Chapter 4.2 — Core Simulation Strategy](../architecture/04-solution-strategy.md#42-core-simulation-strategy)
+- [Chapter 9 — ADR-004](../architecture/09-architecture-decisions.md#adr-004-use-a-fixed-size-non-wrapping-grid)
 
 **AS A** developer
 **I WANT** a deterministic generation calculation
@@ -115,8 +115,8 @@
 **Parent:** SIMULATION-STORY-001
 
 **Architecture References:**
-- [Chapter 5.3 — Components](../../architecture/05-building-block-view.md#53-level-3-components)
-- [Chapter 6.1 — Runtime Interaction Model](../../architecture/06-runtime-view.md#61-runtime-interaction-model)
+- [Chapter 5.3 — Components](../architecture/05-building-block-view.md#53-level-3-components)
+- [Chapter 6.1 — Runtime Interaction Model](../architecture/06-runtime-view.md#61-runtime-interaction-model)
 
 **AS A** developer
 **I WANT** Grid State to manage generation transitions
@@ -145,12 +145,12 @@
 **Parent:** SIMULATION-STORY-001
 
 **Architecture References:**
-- [Chapter 7.2 — Deployment Nodes](../../architecture/07-deployment-view.md#72-deployment-nodes)
-- [Chapter 7.1 — Deployment Overview](../../architecture/07-deployment-view.md#71-deployment-overview)
-- [Chapter 7.3 — Runtime and Scheduling](../../architecture/07-deployment-view.md#73-runtime-and-scheduling)
-- [Chapter 9 — ADR-001](../../architecture/09-architecture-decisions.md#adr-001-technology-stack-and-architecture)
-- [Chapter 9 — ADR-005](../../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
-- [Chapter 10.3 — Verification Approach](../../architecture/10-quality-requirements.md#103-verification-approach)
+- [Chapter 7.2 — Deployment Nodes](../architecture/07-deployment-view.md#72-deployment-nodes)
+- [Chapter 7.1 — Deployment Overview](../architecture/07-deployment-view.md#71-deployment-overview)
+- [Chapter 7.3 — Runtime and Scheduling](../architecture/07-deployment-view.md#73-runtime-and-scheduling)
+- [Chapter 9 — ADR-001](../architecture/09-architecture-decisions.md#adr-001-technology-stack-and-architecture)
+- [Chapter 9 — ADR-005](../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
+- [Chapter 10.3 — Verification Approach](../architecture/10-quality-requirements.md#103-verification-approach)
 
 **AS A** developer
 **I WANT** a configured Python execution environment
@@ -278,9 +278,9 @@
 **Parent:** SIMULATION-STORY-001
 
 **Architecture References:**
-- [Chapter 7.4 — Data and Lifecycle](../../architecture/07-deployment-view.md#74-data-and-lifecycle)
-- [Chapter 8.6 — Configuration](../../architecture/08-cross-cutting-concepts.md#86-configuration)
-- [Chapter 9 — ADR-005](../../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
+- [Chapter 7.4 — Data and Lifecycle](../architecture/07-deployment-view.md#74-data-and-lifecycle)
+- [Chapter 8.6 — Configuration](../architecture/08-cross-cutting-concepts.md#86-configuration)
+- [Chapter 9 — ADR-005](../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
 
 **AS A** developer
 **I WANT** grid state to be initialized in memory
@@ -308,11 +308,11 @@
 **Parent:** SIMULATION-STORY-001
 
 **Architecture References:**
-- [Chapter 8.3 — Error Handling](../../architecture/08-cross-cutting-concepts.md#83-error-handling)
-- [Chapter 8.4 — Logging and Diagnostics](../../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostics)
-- [Chapter 7.1 — Deployment Overview](../../architecture/07-deployment-view.md#71-deployment-overview)
-- [Chapter 7.5 — Operational Implications](../../architecture/07-deployment-view.md#75-operational-implications)
-- [Chapter 9 — ADR-005](../../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
+- [Chapter 8.3 — Error Handling](../architecture/08-cross-cutting-concepts.md#83-error-handling)
+- [Chapter 8.4 — Logging and Diagnostics](../architecture/08-cross-cutting-concepts.md#84-logging-and-diagnostics)
+- [Chapter 7.1 — Deployment Overview](../architecture/07-deployment-view.md#71-deployment-overview)
+- [Chapter 7.5 — Operational Implications](../architecture/07-deployment-view.md#75-operational-implications)
+- [Chapter 9 — ADR-005](../architecture/09-architecture-decisions.md#adr-005-use-local-docker-and-novnc-for-platform-independent-deployment)
 
 **AS A** developer
 **I WANT** simple diagnostic logging within the local application process

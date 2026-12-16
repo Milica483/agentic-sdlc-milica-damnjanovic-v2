@@ -220,7 +220,7 @@ Before starting implementation:
 - Identify the story, acceptance criteria and assigned scenarios
 - Read the following reference files:
   - `docs/user-stories/**/*.md`
-  - `architecture/**/*.md`
+  - `docs/architecture/**/*.md`
   - `.opencode/agents/git-agent.md`
 - Cross-check the issue against the approved requirements and architecture
 - Ask for clarification if they are inconsistent
