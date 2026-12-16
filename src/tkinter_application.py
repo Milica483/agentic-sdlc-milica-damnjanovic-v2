@@ -28,6 +28,7 @@ class TkinterGridView:
         on_next_generation=None,
         on_reset=None,
         on_start=None,
+        on_pause=None,
     ):
         if tk_module is None:
             import tkinter as tk
@@ -80,6 +81,10 @@ class TkinterGridView:
             self.control_bar, text="Start", command=on_start
         )
         self.start_button.pack(side="left", padx=8)
+        self.pause_button = tk_module.Button(
+            self.control_bar, text="Pause", command=on_pause
+        )
+        self.pause_button.pack(side="left", padx=8)
 
     def cell_button(self, row, col):
         return _CellHandle(self, row, col)
@@ -123,6 +128,7 @@ class GameOfLifeApplication:
             on_next_generation=self._handle_next_generation,
             on_reset=self._handle_reset,
             on_start=self._handle_start,
+            on_pause=self._handle_pause,
         )
         if hasattr(root, "geometry"):
             root.geometry(
@@ -143,6 +149,9 @@ class GameOfLifeApplication:
 
     def _handle_start(self):
         self.user_interface.handle_start()
+
+    def _handle_pause(self):
+        self.user_interface.handle_pause()
 
 
 def main(tk_module=None):
