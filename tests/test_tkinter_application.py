@@ -38,9 +38,17 @@ def test_grid_story_002_s1_size_window_and_place_controls_horizontally_below_gri
 
     # THEN
     assert root.geometry_value == "800x680"
-    assert [control.grid_options["row"] for control in controls] == [1, 1, 1]
-    assert [control.grid_options["column"] for control in controls] == [0, 1, 2]
-    assert all(control.grid_options["padx"] == 8 for control in controls)
+    assert application.view.control_bar.grid_options == {
+        "row": 1,
+        "column": 0,
+        "sticky": "",
+    }
+    assert [control.pack_options["side"] for control in controls] == [
+        "left",
+        "left",
+        "left",
+    ]
+    assert all(control.pack_options["padx"] == 8 for control in controls)
 
 
 class FakeRoot:
@@ -59,6 +67,9 @@ class FakeButton:
     def grid(self, **options):
         self.grid_options = options
 
+    def pack(self, **options):
+        self.pack_options = options
+
     def configure(self, **options):
         self.options.update(options)
 
@@ -73,6 +84,9 @@ class FakeLabel:
     def grid(self, **options):
         self.grid_options = options
 
+    def pack(self, **options):
+        self.pack_options = options
+
     def configure(self, **options):
         self.options.update(options)
 
@@ -80,6 +94,13 @@ class FakeLabel:
 class FakeTk:
     Button = FakeButton
     Label = FakeLabel
+
+    class Frame:
+        def __init__(self, parent, **options):
+            self.options = options
+
+        def grid(self, **options):
+            self.grid_options = options
 
 
 class FakeCanvas:
@@ -119,6 +140,7 @@ class CanvasTk:
     Canvas = CountingCanvas
     Button = FakeButton
     Label = FakeLabel
+    Frame = FakeTk.Frame
 
 
 class FakeWindow(FakeRoot):

@@ -47,6 +47,8 @@ class TkinterGridView:
         )
         self.canvas.grid(row=0, column=0)
         self.canvas.bind("<Button-1>", self._handle_canvas_click)
+        if hasattr(parent, "grid_columnconfigure"):
+            parent.grid_columnconfigure(0, weight=1)
 
         for row in range(rows):
             for col in range(cols):
@@ -61,14 +63,18 @@ class TkinterGridView:
                     outline="#cccccc",
                 )
 
-        self.generation_label = tk_module.Label(parent, text="Generation: 0")
-        self.generation_label.grid(row=1, column=0, padx=8, pady=8)
+        self.control_bar = tk_module.Frame(parent)
+        self.control_bar.grid(row=1, column=0, sticky="")
+        self.generation_label = tk_module.Label(self.control_bar, text="Generation: 0")
+        self.generation_label.pack(side="left", padx=8)
         self.next_generation_button = tk_module.Button(
-            parent, text="Next Generation", command=on_next_generation
+            self.control_bar, text="Next Generation", command=on_next_generation
         )
-        self.next_generation_button.grid(row=1, column=1, padx=8, pady=8)
-        self.reset_button = tk_module.Button(parent, text="Reset", command=on_reset)
-        self.reset_button.grid(row=1, column=2, padx=8, pady=8)
+        self.next_generation_button.pack(side="left", padx=8)
+        self.reset_button = tk_module.Button(
+            self.control_bar, text="Reset", command=on_reset
+        )
+        self.reset_button.pack(side="left", padx=8)
 
     def cell_button(self, row, col):
         return _CellHandle(self, row, col)
