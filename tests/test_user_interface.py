@@ -1,3 +1,5 @@
+import logging
+
 from src.grid_state import GridState
 from src.user_interface import UserInterface
 from tests.fakes import RecordingView
@@ -212,6 +214,88 @@ def test_ui_story_003_s1_paused_callback_does_not_advance_simulation():
     assert grid_state.advance_called is False
     assert view.cancelled_callbacks == ["callback-1"]
     assert view.scheduled == [view.scheduled[0]]
+
+
+def test_simulation_infra_001_3_s2_log_simulation_controls_and_generation_count(
+    caplog,
+):
+    # GIVEN
+    caplog.set_level(logging.INFO)
+    grid = GridState(rows=2, cols=2)
+
+    class SchedulingView(RecordingView):
+        def after(self, _delay, _callback):
+            return "callback-1"
+
+        def after_cancel(self, _callback_id):
+            pass
+
+    view = SchedulingView()
+    interface = UserInterface(grid, view)
+
+    # WHEN
+    interface.handle_start()
+    interface.handle_pause()
+    interface.handle_next_generation()
+    interface.handle_reset()
+
+    # THEN
+    messages = [record.getMessage() for record in caplog.records]
+    assert "simulation started" in messages
+    assert "simulation paused" in messages
+    assert "simulation advanced to generation 1" in messages
+    assert "simulation reset" in messages
+    assert grid.generation == 0
+    assert interface.is_running is False
+
+
+def test_simulation_infra_001_3_s3_log_rejected_input_and_unexpected_exception(
+    caplog,
+):
+    # GIVEN
+    caplog.set_level(logging.INFO)
+    grid = GridState(rows=2, cols=2)
+    grid.set_cell(0, 0, True)
+    view = RecordingView()
+    interface = UserInterface(grid, view)
+
+    def fail_to_advance():
+        raise RuntimeError("engine failure")
+
+    grid.advance = fail_to_advance
+
+    # WHEN
+    interface.handle_cell_selection(9, 9)
+    interface.handle_next_generation()
+
+    # THEN
+    messages = [record.getMessage() for record in caplog.records]
+    assert any("rejected user input" in message for message in messages)
+    assert any("unexpected exception" in message for message in messages)
+    assert grid.cells == [[True, False], [False, False]]
+    assert grid.generation == 0
+
+
+def test_simulation_infra_001_3_s4_keep_diagnostics_local_and_non_sensitive(
+    caplog,
+):
+    # GIVEN
+    caplog.set_level(logging.INFO)
+    grid = GridState(rows=1, cols=1)
+    grid.set_cell(0, 0, True)
+    interface = UserInterface(grid, RecordingView())
+
+    # WHEN
+    interface.handle_next_generation()
+
+    # THEN
+    messages = [record.getMessage() for record in caplog.records]
+    assert all("[[True]]" not in message for message in messages)
+    module_logger = logging.getLogger("src.user_interface")
+    assert all(
+        not isinstance(handler, logging.FileHandler)
+        for handler in module_logger.handlers
+    )
 
 
 def test_ui_story_001_s1_display_initial_dead_grid_and_zero_generation():
