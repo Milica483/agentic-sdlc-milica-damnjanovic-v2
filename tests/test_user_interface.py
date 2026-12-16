@@ -164,6 +164,24 @@ def test_ui_be_003_1_s1_pause_cancels_callback_and_preserves_state():
     assert grid_state.generation == 4
 
 
+def test_ui_be_003_1_s2_pause_without_callback_is_safe_and_unchanged():
+    # GIVEN
+    grid_state = GridState(rows=1, cols=1)
+    grid_state.set_cell(0, 0, True)
+    grid_state.generation = 4
+    view = RecordingView()
+    user_interface = UserInterface(grid_state, view)
+
+    # WHEN
+    user_interface.handle_pause()
+
+    # THEN
+    assert user_interface.is_running is False
+    assert user_interface.scheduled_callback is None
+    assert grid_state.cells == [[True]]
+    assert grid_state.generation == 4
+
+
 def test_ui_story_001_s1_display_initial_dead_grid_and_zero_generation():
     # GIVEN
     grid_state = type(
