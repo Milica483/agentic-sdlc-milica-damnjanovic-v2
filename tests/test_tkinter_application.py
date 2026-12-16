@@ -107,15 +107,24 @@ def test_ui_fe_003_1_s1_pause_control_cancels_active_automatic_simulation():
     assert application.user_interface.scheduled_callback is None
 
 
-def test_simulation_infra_001_3_s1_log_application_startup_and_shutdown(caplog):
+def test_simulation_infra_001_3_s1_log_application_startup_and_shutdown(
+    caplog, monkeypatch
+):
     # GIVEN
     caplog.set_level(logging.INFO)
     LaunchTk.window = None
+    basic_config_calls = []
+    monkeypatch.setattr(
+        logging,
+        "basicConfig",
+        lambda **kwargs: basic_config_calls.append(kwargs),
+    )
 
     # WHEN
     main(tk_module=LaunchTk)
 
     # THEN
+    assert basic_config_calls == [{"level": logging.INFO}]
     messages = [record.getMessage() for record in caplog.records]
     assert "application started" in messages
     assert "application shut down" in messages

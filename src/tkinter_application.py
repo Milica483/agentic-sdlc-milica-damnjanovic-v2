@@ -159,6 +159,7 @@ class GameOfLifeApplication:
 
 
 def main(tk_module=None):
+    logging.basicConfig(level=logging.INFO)
     if tk_module is None:
         import tkinter as tk
 
