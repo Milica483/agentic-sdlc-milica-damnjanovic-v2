@@ -112,6 +112,29 @@ def test_ui_be_002_1_s2_callback_advances_refreshes_and_reschedules():
     assert user_interface.scheduled_callback == "callback-2"
 
 
+def test_ui_story_002_s2_start_again_does_not_schedule_duplicate_callback():
+    # GIVEN
+    class SchedulingView(RecordingView):
+        def __init__(self):
+            super().__init__()
+            self.scheduled = []
+
+        def after(self, delay, callback):
+            self.scheduled.append((delay, callback))
+            return "callback-1"
+
+    user_interface = UserInterface(RecordingGridState(), SchedulingView())
+
+    # WHEN
+    user_interface.handle_start()
+    user_interface.handle_start()
+
+    # THEN
+    assert len(user_interface.view.scheduled) == 1
+    assert user_interface.is_running is True
+    assert user_interface.scheduled_callback == "callback-1"
+
+
 def test_ui_story_001_s1_display_initial_dead_grid_and_zero_generation():
     # GIVEN
     grid_state = type(
