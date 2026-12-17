@@ -22,6 +22,7 @@ The quality priorities are:
 | QR-6 | Usability | A user pauses automatic simulation. | The active callback is cancelled and automatic advancement stops; the user can still advance the simulation manually. |
 | QR-7 | Maintainability | A developer changes UI rendering code. | Simulation rules and Grid State behavior remain independently testable and do not require changes to the rendering implementation. |
 | QR-8 | Responsiveness | A user advances a 50x50 grid. | Generation calculation completes within 100 ms, without additional threads or services. |
+| QR-9 | Deployability | A user starts the documented local Docker deployment on a supported host platform and opens the local noVNC endpoint. | The unchanged Tkinter application is usable through a standard browser without host-specific GUI integration. |
 
 ## 10.3 Verification Approach
 
@@ -35,6 +36,8 @@ The quality priorities are:
   persistent storage.
 - Use representative fixed-size grids to assess responsiveness before
   changing the simple scheduling strategy.
+- Verify the Docker image and local noVNC deployment on each supported host
+  platform using the documented startup and browser-access procedure.
 
 ## 10.4 Quality Trade-offs
 
@@ -42,5 +45,7 @@ The quality priorities are:
   an unbounded representation, but state is lost when the application exits.
 - Single-threaded Tkinter scheduling avoids synchronization complexity, but a
   sufficiently expensive generation calculation can delay other UI events.
+- Docker and noVNC improve host portability and browser accessibility, but add
+  a local display-bridge process and container startup/diagnostic concerns.
 - Separating the Simulation Engine improves correctness and testability, while
   requiring explicit data exchange between Grid State and the engine.

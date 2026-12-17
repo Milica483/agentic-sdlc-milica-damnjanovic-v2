@@ -26,7 +26,8 @@ management and a graphical user interface.
 
 **Consequences:**
 
-- The application runs locally without a server.
+- The application runs locally without an application server; the local Docker
+  deployment may include a noVNC display bridge for browser access.
 - Simulation state is lost when the application closes.
 - Large grids may require performance optimization.
 
@@ -126,3 +127,37 @@ boundary behavior explicit and deterministic.
 - Grid dimensions must be selected or configured before the simulation runs.
 - Supporting wrapping or an unbounded grid later would require a new decision
   and changes to the Simulation Engine.
+
+## ADR-005: Use Local Docker and noVNC for Platform-Independent Deployment
+
+**Status:** Accepted
+
+**Context:**
+
+The approved application is a Tkinter desktop process, but host-specific GUI
+integration makes local setup differ across operating systems. The deployment
+needs a consistent local workflow without changing the application modules or
+introducing a remote service.
+
+**Decision:**
+
+Package the unchanged Python 3.12 Tkinter modular monolith in a local Docker
+container with a virtual display and noVNC/websockify bridge. Publish the
+noVNC endpoint on the local host so the user operates the application from a
+standard web browser. Keep the deployment single-user and local by default.
+
+**Rationale:**
+
+Docker provides a consistent runtime and dependency boundary across supported
+host platforms. noVNC provides browser access to the desktop UI without
+requiring host-specific display integration. Both remain deployment concerns,
+so the User Interface, Grid State, and Simulation Engine stay in one process
+with their existing responsibilities.
+
+**Consequences:**
+
+- Local setup becomes consistent and does not require a host GUI bridge.
+- The deployment gains Docker, virtual-display, and noVNC startup dependencies.
+- The browser endpoint must remain bound to local access unless a future
+  security decision explicitly expands the scope.
+- Grid state remains in memory and is lost when the container stops.

@@ -19,9 +19,9 @@ and IDs are preserved.
 ## DDD Analysis
 
 **Architecture References:**
-- [Chapter 5.3 — Components](../../architecture/05-building-block-view.md#53-level-3-components)
-- [Chapter 5.4 — Component Interfaces and Dependencies](../../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
-- [Chapter 8.2 — State Ownership and Consistency](../../architecture/08-cross-cutting-concepts.md#82-state-ownership-and-consistency)
+- [Chapter 5.3 — Components](../architecture/05-building-block-view.md#53-level-3-components)
+- [Chapter 5.4 — Component Interfaces and Dependencies](../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
+- [Chapter 8.2 — State Ownership and Consistency](../architecture/08-cross-cutting-concepts.md#82-state-ownership-and-consistency)
 
 The domain model remains intentionally small and follows the architecture's
 three-component design:
@@ -67,6 +67,7 @@ process with in-memory state.
 `SIMULATION-INFRA-001.1` is the shared infrastructure story for both the local
 Python/Tkinter runtime and the Module 4 Docker-based build/test environment.
 Its scenarios cover Docker image construction, dependency installation,
+successful Docker/noVNC application startup, localhost-only browser access,
 containerized pytest execution, and the `src/`/`tests/` structure required for
 pytest discovery. The implementation is aligned with the existing
 [Module 4 CI workflow](../../.github/workflows/ci.yml), [Dockerfile](../../Dockerfile),
@@ -82,9 +83,9 @@ describe the existing configuration and do not introduce a separate runtime.
 **SO THAT** I can create the initial pattern I want to explore.
 
 **Architecture References:**
-- [Chapter 4.3 — User Interaction Strategy](../../architecture/04-solution-strategy.md#43-user-interaction-strategy)
-- [Chapter 5.3 — Components](../../architecture/05-building-block-view.md#53-level-3-components)
-- [Chapter 8.1 — User Interaction and Authorization](../../architecture/08-cross-cutting-concepts.md#81-user-interaction-and-authorization)
+- [Chapter 4.3 — User Interaction Strategy](../architecture/04-solution-strategy.md#43-user-interaction-strategy)
+- [Chapter 5.3 — Components](../architecture/05-building-block-view.md#53-level-3-components)
+- [Chapter 8.1 — User Interaction and Authorization](../architecture/08-cross-cutting-concepts.md#81-user-interaction-and-authorization)
 
 ### SIMULATION-STORY-001: Advance one generation
 
@@ -93,9 +94,9 @@ describe the existing configuration and do not introduce a separate runtime.
 **SO THAT** I can observe how the cells evolve.
 
 **Architecture References:**
-- [Chapter 4.2 — Core Simulation Strategy](../../architecture/04-solution-strategy.md#42-core-simulation-strategy)
-- [Chapter 6.3 — Manual Generation Advancement](../../architecture/06-runtime-view.md#63-manual-generation-advancement)
-- [Chapter 10.2 — Quality Scenarios](../../architecture/10-quality-requirements.md#102-quality-scenarios)
+- [Chapter 4.2 — Core Simulation Strategy](../architecture/04-solution-strategy.md#42-core-simulation-strategy)
+- [Chapter 6.3 — Manual Generation Advancement](../architecture/06-runtime-view.md#63-manual-generation-advancement)
+- [Chapter 10.2 — Quality Scenarios](../architecture/10-quality-requirements.md#102-quality-scenarios)
 
 The complete existing bundle is preserved in
 [`simulation.md`](simulation.md).
@@ -107,9 +108,9 @@ The complete existing bundle is preserved in
 **SO THAT** I can understand the simulation's current state.
 
 **Architecture References:**
-- [Chapter 1.2 — Requirements Overview](../../architecture/01-introduction-and-goals.md#12-requirements-overview)
-- [Chapter 4.3 — User Interaction Strategy](../../architecture/04-solution-strategy.md#43-user-interaction-strategy)
-- [Chapter 6.1 — Runtime Interaction Model](../../architecture/06-runtime-view.md#61-runtime-interaction-model)
+- [Chapter 1.2 — Requirements Overview](../architecture/01-introduction-and-goals.md#12-requirements-overview)
+- [Chapter 4.3 — User Interaction Strategy](../architecture/04-solution-strategy.md#43-user-interaction-strategy)
+- [Chapter 6.1 — Runtime Interaction Model](../architecture/06-runtime-view.md#61-runtime-interaction-model)
 
 ### GRID-STORY-002: Reset the grid
 
@@ -118,9 +119,9 @@ The complete existing bundle is preserved in
 **SO THAT** I can return to an empty, paused simulation with a zero generation count.
 
 **Architecture References:**
-- [Chapter 2.2 — Functional Constraints](../../architecture/02-constraints.md#22-functional-constraints)
-- [Chapter 4.5 — Reset Strategy](../../architecture/04-solution-strategy.md#45-reset-strategy)
-- [Chapter 6.2 — Configure Cells and Reset](../../architecture/06-runtime-view.md#62-configure-cells-and-reset)
+- [Chapter 2.2 — Functional Constraints](../architecture/02-constraints.md#22-functional-constraints)
+- [Chapter 4.5 — Reset Strategy](../architecture/04-solution-strategy.md#45-reset-strategy)
+- [Chapter 6.2 — Configure Cells and Reset](../architecture/06-runtime-view.md#62-configure-cells-and-reset)
 
 ### UI-STORY-002: Start automatic simulation
 
@@ -129,9 +130,9 @@ The complete existing bundle is preserved in
 **SO THAT** generations advance repeatedly without requiring a manual action for each one.
 
 **Architecture References:**
-- [Chapter 4.4 — Automatic Simulation Strategy](../../architecture/04-solution-strategy.md#44-automatic-simulation-strategy)
-- [Chapter 5.4 — Component Interfaces and Dependencies](../../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
-- [Chapter 6.4 — Automatic Simulation](../../architecture/06-runtime-view.md#64-automatic-simulation)
+- [Chapter 4.4 — Automatic Simulation Strategy](../architecture/04-solution-strategy.md#44-automatic-simulation-strategy)
+- [Chapter 5.4 — Component Interfaces and Dependencies](../architecture/05-building-block-view.md#54-component-interfaces-and-dependencies)
+- [Chapter 6.4 — Automatic Simulation](../architecture/06-runtime-view.md#64-automatic-simulation)
 
 ### UI-STORY-003: Pause automatic simulation
 
@@ -140,9 +141,9 @@ The complete existing bundle is preserved in
 **SO THAT** I can stop scheduled advancement while keeping the current state available for observation or manual advancement.
 
 **Architecture References:**
-- [Chapter 2.2 — Functional Constraints](../../architecture/02-constraints.md#22-functional-constraints)
-- [Chapter 4.4 — Automatic Simulation Strategy](../../architecture/04-solution-strategy.md#44-automatic-simulation-strategy)
-- [Chapter 6.4 — Automatic Simulation](../../architecture/06-runtime-view.md#64-automatic-simulation)
+- [Chapter 2.2 — Functional Constraints](../architecture/02-constraints.md#22-functional-constraints)
+- [Chapter 4.4 — Automatic Simulation Strategy](../architecture/04-solution-strategy.md#44-automatic-simulation-strategy)
+- [Chapter 6.4 — Automatic Simulation](../architecture/06-runtime-view.md#64-automatic-simulation)
 
 ### Existing Manual Bundle
 
@@ -197,23 +198,25 @@ For each approved bundle, use the architecture-required order:
 
 The existing `SIMULATION-STORY-001` bundle contains its
 implementation-oriented sub-stories. All six bundles are documentation
-complete; implementation progress is tracked separately and is currently
-`1/6`.
+complete, and implementation progress is tracked below.
 
 ### Implementation Progress
 
 | Story | Status | Verified scenarios |
 |---|---|---:|
 | GRID-STORY-001 | Complete | 6/6 |
-| SIMULATION-STORY-001 | Not started | 0/— |
-| UI-STORY-001 | Not started | 0/— |
-| GRID-STORY-002 | Not started | 0/— |
-| UI-STORY-002 | Not started | 0/— |
-| UI-STORY-003 | Not started | 0/— |
+| SIMULATION-STORY-001 | Complete | 17/17 |
+| UI-STORY-001 | Complete | 4/4 |
+| GRID-STORY-002 | Complete | 6/6 |
+| UI-STORY-002 | Complete | 6/6 |
+| UI-STORY-003 | Complete | 6/6 |
 
-`GRID-STORY-001` is complete through INFRA, BE, FE, and end-to-end
-verification. The verified implementation includes 15 passing local tests,
-15 passing Docker tests, and passing pre-commit checks.
+All six story bundles are complete through their INFRA, BE, FE, and
+end-to-end acceptance verification. The verified implementation includes
+45 passing Docker tests, passing CI for the incremental story commits, and
+passing pre-commit checks. Local infrastructure verification also covers the
+Docker/noVNC startup path, localhost-only browser access, and the Tkinter
+runtime.
 
 The shared simulation infrastructure also includes
 [`SIMULATION-INFRA-001.3`](simulation.md#simulation-infra-0013-local-logging-and-diagnostics)
@@ -228,10 +231,25 @@ logging, or network service.
 | Core story bundles approved | 2 | 2 |
 | Supporting story bundles approved | 4 | 4 |
 | Overall story bundles approved | 6 | 6 |
-| Story bundles implementation-complete | 1 | 6 |
-| Documented acceptance scenarios | 43 | 43 |
+| Story bundles implementation-complete | 6 | 6 |
+| Documented acceptance scenarios | 45 | 45 |
+| Verified acceptance scenarios | 45 | 45 |
 
 The scenario count was `39` before the Docker-based additions to the shared
-`SIMULATION-INFRA-001.1` story. Four new independently testable infrastructure
+`SIMULATION-INFRA-001.1` story. Six new independently testable infrastructure
 scenarios now cover image building, dependency installation, containerized test
-execution, and pytest discovery.
+execution, pytest discovery, successful Docker/noVNC startup, and localhost-only
+browser access.
+
+## Pareto Implementation Tracking
+
+The Pareto priority remains unchanged: the two Core stories establish the
+highest-value configure-and-calculate workflow, while the four Supporting
+stories complete observation, reset, automatic advancement, and pause
+controls.
+
+| Pareto slice | Stories | Implementation status | Verified scenarios |
+|---|---|---|---:|
+| Core | GRID-STORY-001, SIMULATION-STORY-001 | Complete | 23/23 |
+| Supporting | UI-STORY-001, GRID-STORY-002, UI-STORY-002, UI-STORY-003 | Complete | 22/22 |
+| Total | All six story bundles | Complete | 45/45 |

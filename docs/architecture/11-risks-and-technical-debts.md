@@ -10,6 +10,8 @@
 | R-4 | UI code becomes responsible for simulation rules. | Rule changes become difficult to test and maintain. | Keep Conway's rules in the Tkinter-independent Simulation Engine and verify the dependency direction. |
 | R-5 | Large configured grids consume excessive memory or event-loop time. | The local application may become unresponsive. | Keep the grid fixed-size, measure representative sizes, and document supported practical limits if needed. |
 | R-6 | In-memory state is lost unexpectedly when the process closes. | A user cannot recover a previous simulation. | Treat loss on application close as an explicit scope constraint; consider persistence only as a future requirement. |
+| R-7 | The Docker display bridge or noVNC endpoint fails to start. | The application process may be running but inaccessible through the browser. | Treat the display bridge and noVNC as one deployment unit; verify startup health and document local diagnostics. |
+| R-8 | The noVNC endpoint is published beyond the local host. | An out-of-scope remote user could access the single-user UI. | Bind the endpoint to the local host by default and do not treat noVNC as an authentication boundary. |
 
 ## 11.2 Actual Technical Debt
 
@@ -32,7 +34,8 @@ The following are explicitly out of scope and should not be treated as debt:
   only.
 - No network access, accounts, authentication, or multi-user collaboration.
 - A fixed-size finite grid is used instead of an unbounded or wrapping grid.
-- No Docker containers, background services, or distributed deployment.
+- No remote or distributed deployment; Docker and noVNC are limited to the
+  local deployment boundary.
 - Basic recoverable input feedback is sufficient for the initial interaction
   model.
 
