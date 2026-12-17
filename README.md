@@ -77,8 +77,8 @@ The complete documentation site includes this README, all arc42 architecture
 chapters, and the user-story inventory and bundles:
 
 - [Live Sphinx documentation](https://milica483.github.io/agentic-sdlc-milica-damnjanovic-v2/)
-- [Architecture documentation](docs/architecture/01-introduction-and-goals.md)
-- [User-story inventory](docs/user-stories/README.md)
+- [Architecture documentation](https://github.com/Milica483/agentic-sdlc-milica-damnjanovic-v2/blob/main/docs/architecture/01-introduction-and-goals.md)
+- [User-story inventory](https://github.com/Milica483/agentic-sdlc-milica-damnjanovic-v2/blob/main/docs/user-stories/README.md)
 
 Build the site locally with:
 
