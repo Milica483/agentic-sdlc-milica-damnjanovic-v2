@@ -198,23 +198,25 @@ For each approved bundle, use the architecture-required order:
 
 The existing `SIMULATION-STORY-001` bundle contains its
 implementation-oriented sub-stories. All six bundles are documentation
-complete; implementation progress is tracked separately and is currently
-`1/6`.
+complete, and implementation progress is tracked below.
 
 ### Implementation Progress
 
 | Story | Status | Verified scenarios |
 |---|---|---:|
 | GRID-STORY-001 | Complete | 6/6 |
-| SIMULATION-STORY-001 | Not started | 0/— |
-| UI-STORY-001 | Not started | 0/— |
-| GRID-STORY-002 | Not started | 0/— |
-| UI-STORY-002 | Not started | 0/— |
-| UI-STORY-003 | Not started | 0/— |
+| SIMULATION-STORY-001 | Complete | 17/17 |
+| UI-STORY-001 | Complete | 4/4 |
+| GRID-STORY-002 | Complete | 6/6 |
+| UI-STORY-002 | Complete | 6/6 |
+| UI-STORY-003 | Complete | 6/6 |
 
-`GRID-STORY-001` is complete through INFRA, BE, FE, and end-to-end
-verification. The verified implementation includes 15 passing local tests,
-15 passing Docker tests, and passing pre-commit checks.
+All six story bundles are complete through their INFRA, BE, FE, and
+end-to-end acceptance verification. The verified implementation includes
+45 passing Docker tests, passing CI for the incremental story commits, and
+passing pre-commit checks. Local infrastructure verification also covers the
+Docker/noVNC startup path, localhost-only browser access, and the Tkinter
+runtime.
 
 The shared simulation infrastructure also includes
 [`SIMULATION-INFRA-001.3`](simulation.md#simulation-infra-0013-local-logging-and-diagnostics)
@@ -229,11 +231,25 @@ logging, or network service.
 | Core story bundles approved | 2 | 2 |
 | Supporting story bundles approved | 4 | 4 |
 | Overall story bundles approved | 6 | 6 |
-| Story bundles implementation-complete | 1 | 6 |
+| Story bundles implementation-complete | 6 | 6 |
 | Documented acceptance scenarios | 45 | 45 |
+| Verified acceptance scenarios | 45 | 45 |
 
 The scenario count was `39` before the Docker-based additions to the shared
 `SIMULATION-INFRA-001.1` story. Six new independently testable infrastructure
 scenarios now cover image building, dependency installation, containerized test
 execution, pytest discovery, successful Docker/noVNC startup, and localhost-only
 browser access.
+
+## Pareto Implementation Tracking
+
+The Pareto priority remains unchanged: the two Core stories establish the
+highest-value configure-and-calculate workflow, while the four Supporting
+stories complete observation, reset, automatic advancement, and pause
+controls.
+
+| Pareto slice | Stories | Implementation status | Verified scenarios |
+|---|---|---|---:|
+| Core | GRID-STORY-001, SIMULATION-STORY-001 | Complete | 23/23 |
+| Supporting | UI-STORY-001, GRID-STORY-002, UI-STORY-002, UI-STORY-003 | Complete | 22/22 |
+| Total | All six story bundles | Complete | 45/45 |
