@@ -3,8 +3,9 @@
 ## 8.1 User Interaction and Authorization
 
 The application is a local single-user desktop application. It has no
-accounts, authentication, authorization, or network-facing API. The user who
-can launch the application can configure and control the simulation.
+accounts, authentication, authorization, or application network API. The user
+who starts the local Docker deployment can configure and control the simulation
+through the locally published noVNC browser endpoint.
 
 The User Interface is the sole entry point for user actions. It validates
 basic interaction inputs, such as grid coordinates and control state, before
@@ -85,3 +86,13 @@ not persisted.
   pause and reset.
 - Tests should avoid reliance on wall-clock timing where possible by
   controlling or faking the Tkinter scheduling boundary.
+
+## 8.8 Local Docker and Browser Access
+
+- Docker packages the unchanged Python/Tkinter modular monolith together with
+  the desktop display and noVNC bridge needed for local browser access.
+- The noVNC endpoint is published only on the local host by default; it is not
+  an authentication or multi-user boundary.
+- Container startup and shutdown must start and stop the single application
+  process and its display bridge together.
+- The deployment must not persist or replicate the in-memory grid state.

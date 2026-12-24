@@ -4,7 +4,9 @@
 
 This architecture describes a local Conway's Game of Life application. It
 provides a graphical interface for configuring and observing a cellular
-automaton while keeping the implementation simple, modular, and testable.
+automaton while keeping the implementation simple, modular, and testable. The
+application is packaged for platform-independent local Docker deployment and
+reached through noVNC in a standard web browser.
 
 The architecture follows the accepted decisions in
 [ADR-001](09-architecture-decisions.md): Python 3.12, Tkinter, a modular
@@ -34,7 +36,7 @@ The following quality goals guide the architecture, in priority order:
 |---|---|---|
 | 1 | Correctness | Keep generation calculation deterministic and independent of Tkinter so it can be covered by unit tests. |
 | 2 | Testability | Separate the simulation engine and grid state from user-interface concerns. |
-| 3 | Simplicity | Use a modular monolith and in-memory state; avoid a server, database, or unnecessary frameworks. |
+| 3 | Simplicity | Use a modular monolith and in-memory state; avoid an application server, database, or unnecessary frameworks. |
 | 4 | Usability | Make generation control, automatic execution, reset, and current-state observation directly available in the UI. |
 | 5 | Responsiveness | Use Tkinter's scheduling facilities for automatic advancement without introducing unnecessary concurrency. |
 
@@ -50,7 +52,8 @@ The following quality goals guide the architecture, in priority order:
 
 ### In scope
 
-- A local desktop application using Tkinter.
+- A local Docker deployment of the Tkinter desktop application, presented
+  through noVNC.
 - A fixed-size finite grid held in memory with configurable cell states.
 - Manual and automatic generation advancement.
 - Reset and generation-count behavior.
@@ -59,7 +62,8 @@ The following quality goals guide the architecture, in priority order:
 ### Out of scope
 
 - Persistent storage or loading/saving patterns.
-- Network access, multi-user collaboration, or a server API.
+- Remote network access, multi-user collaboration, or a server API. The local
+  noVNC endpoint is only a browser transport for the desktop UI.
 - Authentication and authorization.
 - Distributed processing or independently deployable services.
 - Advanced visualization beyond the current grid and generation count.

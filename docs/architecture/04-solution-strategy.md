@@ -11,8 +11,10 @@ responsibilities:
    initial/reset behavior, and generation count.
 
 The modules run in one Python desktop process and communicate through explicit
-method calls and data structures. No network boundary, database, message
-broker, or independently deployable service is introduced.
+method calls and data structures. No application-level network boundary,
+database, message broker, or independently deployable service is introduced.
+Docker and noVNC wrap the process for local browser-based deployment without
+changing these module boundaries.
 
 ## 4.2 Core Simulation Strategy
 

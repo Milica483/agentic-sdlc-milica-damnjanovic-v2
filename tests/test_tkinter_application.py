@@ -1,8 +1,133 @@
+import logging
 import runpy
 import sys
+from pathlib import Path
 
 from src.grid_state import GridState
 from src.tkinter_application import GameOfLifeApplication, TkinterGridView, main
+
+
+def test_grid_story_002_s1_virtual_display_provides_space_below_grid():
+    # GIVEN
+    start_local_path = Path("/usr/local/bin/start-local.sh")
+    if not start_local_path.exists():
+        start_local_path = Path("scripts/start-local.sh")
+    start_local = start_local_path.read_text()
+
+    # WHEN
+    display_configuration = next(
+        line for line in start_local.splitlines() if line.startswith("Xvfb")
+    )
+
+    # THEN
+    assert "800x700x24" in display_configuration
+
+
+def test_grid_story_002_s1_size_window_and_place_controls_horizontally_below_grid():
+    # GIVEN
+    root = GeometryRoot()
+    application = GameOfLifeApplication(
+        root, grid_state=GridState(rows=50, cols=50), tk_module=CanvasTk
+    )
+
+    # WHEN
+    controls = (
+        application.view.generation_label,
+        application.view.next_generation_button,
+        application.view.reset_button,
+    )
+
+    # THEN
+    assert root.geometry_value == "800x680"
+    assert application.view.control_bar.grid_options == {
+        "row": 1,
+        "column": 0,
+        "sticky": "",
+    }
+    assert [control.pack_options["side"] for control in controls] == [
+        "left",
+        "left",
+        "left",
+    ]
+    assert all(control.pack_options["padx"] == 8 for control in controls)
+
+
+def test_ui_fe_002_1_s1_start_control_activates_automatic_simulation():
+    # GIVEN
+    class SchedulingRoot(GeometryRoot):
+        def __init__(self):
+            self.scheduled = []
+
+        def after(self, delay, callback):
+            self.scheduled.append((delay, callback))
+            return "callback-1"
+
+    root = SchedulingRoot()
+    application = GameOfLifeApplication(
+        root, grid_state=GridState(rows=1, cols=1), tk_module=CanvasTk
+    )
+
+    # WHEN
+    application.view.start_button.invoke()
+
+    # THEN
+    assert application.view.start_button.options["text"] == "Start"
+    assert application.user_interface.is_running is True
+    assert application.user_interface.scheduled_callback == "callback-1"
+    assert len(root.scheduled) == 1
+
+
+def test_ui_fe_003_1_s1_pause_control_cancels_active_automatic_simulation():
+    # GIVEN
+    class SchedulingRoot(GeometryRoot):
+        def __init__(self):
+            self.scheduled = []
+            self.cancelled = []
+
+        def after(self, delay, callback):
+            self.scheduled.append((delay, callback))
+            return "callback-1"
+
+        def after_cancel(self, callback_id):
+            self.cancelled.append(callback_id)
+
+    root = SchedulingRoot()
+    application = GameOfLifeApplication(
+        root, grid_state=GridState(rows=1, cols=1), tk_module=CanvasTk
+    )
+    application.view.start_button.invoke()
+
+    # WHEN
+    application.view.pause_button.invoke()
+
+    # THEN
+    assert application.view.pause_button.options["text"] == "Pause"
+    assert root.cancelled == ["callback-1"]
+    assert application.user_interface.is_running is False
+    assert application.user_interface.scheduled_callback is None
+
+
+def test_simulation_infra_001_3_s1_log_application_startup_and_shutdown(
+    caplog, monkeypatch
+):
+    # GIVEN
+    caplog.set_level(logging.INFO)
+    LaunchTk.window = None
+    basic_config_calls = []
+    monkeypatch.setattr(
+        logging,
+        "basicConfig",
+        lambda **kwargs: basic_config_calls.append(kwargs),
+    )
+
+    # WHEN
+    main(tk_module=LaunchTk)
+
+    # THEN
+    assert basic_config_calls == [{"level": logging.INFO}]
+    messages = [record.getMessage() for record in caplog.records]
+    assert "application started" in messages
+    assert "application shut down" in messages
 
 
 class FakeRoot:
@@ -21,6 +146,9 @@ class FakeButton:
     def grid(self, **options):
         self.grid_options = options
 
+    def pack(self, **options):
+        self.pack_options = options
+
     def configure(self, **options):
         self.options.update(options)
 
@@ -35,6 +163,9 @@ class FakeLabel:
     def grid(self, **options):
         self.grid_options = options
 
+    def pack(self, **options):
+        self.pack_options = options
+
     def configure(self, **options):
         self.options.update(options)
 
@@ -42,6 +173,13 @@ class FakeLabel:
 class FakeTk:
     Button = FakeButton
     Label = FakeLabel
+
+    class Frame:
+        def __init__(self, parent, **options):
+            self.options = options
+
+        def grid(self, **options):
+            self.grid_options = options
 
 
 class FakeCanvas:
@@ -79,7 +217,9 @@ class CountingCanvas(FakeCanvas):
 class CanvasTk:
     created_canvases = 0
     Canvas = CountingCanvas
+    Button = FakeButton
     Label = FakeLabel
+    Frame = FakeTk.Frame
 
 
 class FakeWindow(FakeRoot):
@@ -111,6 +251,40 @@ def test_grid_story_001_s1_use_one_canvas_for_fixed_grid():
 
     # THEN
     assert CanvasTk.created_canvases == 1
+
+
+def test_ui_infra_001_1_s1_render_in_single_local_application_process():
+    # GIVEN
+    grid_state = GridState(rows=2, cols=2)
+
+    # WHEN
+    application = GameOfLifeApplication(
+        FakeRoot(), grid_state=grid_state, tk_module=CanvasTk
+    )
+
+    # THEN
+    assert application.user_interface.grid_state is grid_state
+    assert application.user_interface.view is application.view
+    assert application.view.generation_label.options["text"] == "Generation: 0"
+
+
+def test_grid_fe_002_1_s1_reset_control_clears_grid_and_renders_zero():
+    # GIVEN
+    grid_state = GridState(rows=2, cols=2)
+    grid_state.set_cell(0, 1, True)
+    grid_state.generation = 2
+    application = GameOfLifeApplication(
+        FakeRoot(), grid_state=grid_state, tk_module=CanvasTk
+    )
+
+    # WHEN
+    application.view.reset_button.invoke()
+
+    # THEN
+    assert grid_state.cells == [[False, False], [False, False]]
+    assert grid_state.generation == 0
+    assert application.view.cell_color(0, 1) == "white"
+    assert application.view.generation_label.options["text"] == "Generation: 0"
 
 
 def test_grid_story_001_s1_start_local_tkinter_application():
@@ -147,7 +321,7 @@ def test_grid_story_001_s1_size_window_for_grid_and_generation_label():
     application = GameOfLifeApplication(root, grid_state=grid_state, tk_module=CanvasTk)
 
     # THEN
-    assert root.geometry_value == "600x630"
+    assert root.geometry_value == "800x680"
     assert application.view.canvas_dimensions == (600, 600)
 
 

@@ -2,21 +2,14 @@ name: CI
 
 on:
   push:
-    branches: [main, 'feature/**', 'fix/**']
-    paths:
-      - 'src/**'
-      - 'tests/**'
-      - 'Dockerfile'
-      - 'requirements.txt'
-      - 'pyproject.toml'
-      - '.dockerignore'
-      - '.github/workflows/ci.yml'
   pull_request:
     branches: [main]
     paths:
       - 'src/**'
       - 'tests/**'
       - 'Dockerfile'
+      - 'docker-compose.yml'
+      - 'scripts/start-local.sh'
       - 'requirements.txt'
       - 'pyproject.toml'
       - '.dockerignore'
