@@ -18,7 +18,7 @@ browser-accessible local Tkinter desktop through noVNC.
 - [x] Module 3: Software Requirements — user story derivation agent
 - [x] Module 4: CI/CD — deployment pipeline agent
 - [x] Module 5: TDD/BDD — OpenCode agent and GRID-STORY-001 delivery
-- [ ] Module 6: Final Project — individual kata using all agents
+- [x] Module 6: Final Project — individual kata using all agents
 
 ## Tech Stack and Architecture
 
